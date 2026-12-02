@@ -395,18 +395,25 @@ def is_accurately_solved(row):
     return False
 
 def deduplicate_ticket_updates(df_in):
-    """Deduplicates multiple update rows for the same Ticket Number by the same technician on the same report day."""
+    """Deduplicates multiple update rows for the same Ticket Number by the same technician on the same report day, preserving total Update Count."""
     if df_in is None or df_in.empty or "Ticket Number" not in df_in.columns:
         return df_in
-    emp_col = "Target Employee" if "Target Employee" in df_in.columns else ("Grid Employee Name" if "Grid Employee Name" in df_in.columns else "Employee Name")
-    has_tkt = df_in["Ticket Number"].notna() & (df_in["Ticket Number"].astype(str).str.strip() != "") & (df_in["Ticket Number"].astype(str).str.strip().str.lower() != "nan")
+    df_work = df_in.copy()
+    if "Update Count" not in df_work.columns:
+        df_work["Update Count"] = 1
+    df_work["Update Count"] = pd.to_numeric(df_work["Update Count"], errors="coerce").fillna(1).astype(int)
+    emp_col = "Target Employee" if "Target Employee" in df_work.columns else ("Grid Employee Name" if "Grid Employee Name" in df_work.columns else "Employee Name")
+    has_tkt = df_work["Ticket Number"].notna() & (df_work["Ticket Number"].astype(str).str.strip() != "") & (df_work["Ticket Number"].astype(str).str.strip().str.lower() != "nan")
     dedup_cols = ["Ticket Number"]
-    if emp_col in df_in.columns:
+    if emp_col in df_work.columns:
         dedup_cols.append(emp_col)
-    if "Report Date" in df_in.columns:
+    if "Report Date" in df_work.columns:
         dedup_cols.append("Report Date")
-    df_with_tkt = df_in[has_tkt].drop_duplicates(subset=dedup_cols, keep="first")
-    df_no_tkt = df_in[~has_tkt]
+    df_with_tkt_raw = df_work[has_tkt].copy()
+    if not df_with_tkt_raw.empty:
+        df_with_tkt_raw["Update Count"] = df_with_tkt_raw.groupby(dedup_cols)["Update Count"].transform("sum")
+    df_with_tkt = df_with_tkt_raw.drop_duplicates(subset=dedup_cols, keep="first")
+    df_no_tkt = df_work[~has_tkt]
     return pd.concat([df_with_tkt, df_no_tkt], ignore_index=True)
 
 def parse_valid_duration_mins(row, col_name):
@@ -712,13 +719,14 @@ with main_mode_tab1:
 
             avg_assigned_kpi = compute_avg_duration_str("Resolution Time (From Assigned)")
             avg_created_kpi = compute_avg_duration_str("Resolution Time (From Created)")
+            tot_kpi_updates = int(pd.to_numeric(df_details["Update Count"], errors="coerce").fillna(1).sum()) if ("Update Count" in df_details.columns and not df_details.empty) else tot_kpi_records
 
             with col1:
                 st.markdown(f"""
                 <div class="kpi-card">
-                    <div class="kpi-title">Total Records</div>
+                    <div class="kpi-title">Unique Tickets</div>
                     <div class="kpi-value">{tot_kpi_records}</div>
-                    <div class="kpi-subtext">Scraped logs</div>
+                    <div class="kpi-subtext">{tot_kpi_updates} total audit updates</div>
                 </div>
                 """, unsafe_allow_html=True)
                 
@@ -786,21 +794,25 @@ with main_mode_tab1:
                     tot = len(grp)
                     if tot == 0:
                         continue  # Exclude technicians on day off (0 tickets)
+                    tot_updates = int(pd.to_numeric(grp["Update Count"], errors="coerce").fillna(1).sum()) if "Update Count" in grp.columns else tot
                     solved = grp["Is_Solved_Val"].sum()
                     rate = f"{(solved / tot * 100):.1f}%" if tot > 0 else "0.0%"
                     summary_rows.append({
                         "Employee Name": emp,
-                        "Total Scraped Tickets": tot,
+                        "Unique Tickets": tot,
+                        "Total Audit Updates": tot_updates,
                         "Solved / Handled Count": solved,
                         "Solution Rate %": rate
                     })
                 team_summary_df = pd.DataFrame(summary_rows)
                 tot_tickets_team = len(df_details)
+                tot_updates_team = int(pd.to_numeric(df_details["Update Count"], errors="coerce").fillna(1).sum()) if "Update Count" in df_details.columns else tot_tickets_team
                 tot_solved_team = df_details["Is_Solved_Val"].sum()
                 team_rate_val = f"{(tot_solved_team / tot_tickets_team * 100):.1f}%" if tot_tickets_team > 0 else "0.0%"
                 total_team_row = pd.DataFrame([{
                     "Employee Name": "GRAND TOTAL (ALL TEAM)",
-                    "Total Scraped Tickets": tot_tickets_team,
+                    "Unique Tickets": tot_tickets_team,
+                    "Total Audit Updates": tot_updates_team,
                     "Solved / Handled Count": tot_solved_team,
                     "Solution Rate %": team_rate_val
                 }])

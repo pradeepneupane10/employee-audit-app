@@ -621,14 +621,16 @@ click_page_js = r"""
 """
 
 
-def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_keys=None):
+def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_keys=None, pending_keys=None):
     """
     Worker function executed in parallel threads or sequentially.
     Each worker has its own dedicated Playwright browser instance and session.
-    If known_keys is provided, it stops scraping early the moment it encounters
-    a record that was already processed in a previous run.
+    If known_keys (already Completed/Closed records) is provided, it skips clicking them
+    and stops early once all pending_keys (On Hold / In Progress / Open records) have been refreshed.
     """
     emp_records = []
+    remaining_pending = set(pending_keys) if pending_keys else set()
+    seen_known_closed = False
     with sync_playwright() as p:
         log(f"[{target_emp}] 🚀 Launching dedicated browser context...")
         browser = p.chromium.launch(**launch_kwargs)
@@ -724,13 +726,31 @@ def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_
                 if not row_info:
                     continue
                 
-                # ⚡ Incremental Early-Stopping Check:
-                # If this record was already scraped in a previous run, stop immediately!
+                # ⚡ Incremental Smart-Refresh Check:
+                # 1. If already Closed/Completed, never re-open its modal.
+                #    Stop early immediately if no On Hold / Open tickets remain to refresh.
+                # 2. If it's an On Hold / Open ticket from an earlier run, re-open it to get live status!
                 row_key = f"{target_emp.strip().lower()}|{str(row_info.get('date', '')).strip()}|{str(row_info.get('remark', '')).strip()}"
                 if known_keys and row_key in known_keys:
-                    log(f"[{target_emp}] ⚡ Reached previously scraped record ('{row_info.get('date')}'). Stopping early for {target_emp}!")
-                    stop_employee_early = True
-                    break
+                    seen_known_closed = True
+                    if not remaining_pending:
+                        log(f"[{target_emp}] ⚡ Reached previously Closed/Completed record ('{row_info.get('date')}'). Stopping early for {target_emp}!")
+                        stop_employee_early = True
+                        break
+                    else:
+                        continue
+                elif seen_known_closed:
+                    if row_key in remaining_pending:
+                        log(f"[{target_emp}] 🔄 Refreshing On Hold / Open record ('{row_info.get('date')}') for live status...")
+                        remaining_pending.discard(row_key)
+                    else:
+                        if not remaining_pending:
+                            stop_employee_early = True
+                            break
+                        continue
+                elif row_key in remaining_pending:
+                    log(f"[{target_emp}] 🔄 Refreshing On Hold / Open record ('{row_info.get('date')}') for live status...")
+                    remaining_pending.discard(row_key)
                 
                 log(f"[{target_emp}] Record {i+1}/{rows_count} (Page {page_num}): Date='{row_info['date']}' | User='{row_info['userName']}' | Remark='{row_info['remark']}'")
                 
@@ -943,9 +963,10 @@ def main():
     safe_from = re.sub(r'[^a-zA-Z0-9]', '_', from_date)
     output_file = os.path.join(output_dir, f"audit_report_{safe_emp}_{safe_from}.xlsx")
 
-    # ⚡ Load Existing Records for Incremental / Delta Scraping
+    # ⚡ Load Existing Records for Incremental / Smart-Refresh Scraping
     existing_records = []
     known_keys = set()
+    pending_keys_by_emp = {}
     if os.path.exists(output_file) and not args.force_full_scrape:
         try:
             existing_df = pd.read_excel(output_file, sheet_name="Audit Details")
@@ -957,18 +978,27 @@ def main():
                     rem_k = str(r.get("Grid Remark", "")).strip()
                     tkt_k = str(r.get("Ticket Number", "")).strip()
                     st_k = str(r.get("Status", "")).strip()
-                    # Self-healing cache: only mark as known if modal data (Ticket Number & Status) was captured
+                    # Self-healing + live status refresh:
+                    # - Completed/Closed rows with valid Ticket Number go to known_keys (skip forever)
+                    # - On Hold / In Progress / Open / incomplete rows go to pending_keys_by_emp (auto-refresh!)
                     has_valid_modal = (
                         tkt_k and tkt_k.lower() != "nan" and
                         st_k and st_k.lower() != "nan"
                     )
-                    if emp_k and (date_k or rem_k) and has_valid_modal:
-                        known_keys.add(f"{emp_k}|{date_k}|{rem_k}")
-                log(f"⚡ Incremental Mode Active: Loaded {len(existing_records)} existing records ({len(known_keys)} complete keys) from {os.path.basename(output_file)}.")
+                    is_final_status = st_k.lower() in ["completed", "closed"]
+                    if emp_k and (date_k or rem_k):
+                        rk = f"{emp_k}|{date_k}|{rem_k}"
+                        if has_valid_modal and is_final_status:
+                            known_keys.add(rk)
+                        else:
+                            pending_keys_by_emp.setdefault(emp_k, set()).add(rk)
+                total_pending = sum(len(v) for v in pending_keys_by_emp.values())
+                log(f"⚡ Incremental Mode Active: Loaded {len(existing_records)} existing records ({len(known_keys)} finalized, {total_pending} open/On Hold queued for live status refresh) from {os.path.basename(output_file)}.")
         except Exception as read_ex:
             log(f"Could not load existing file for incremental check: {read_ex}. Running full scrape.", "WARNING")
             existing_records = []
             known_keys = set()
+            pending_keys_by_emp = {}
 
     # Prepare list of target employees
     if ',' in employee_name:
@@ -1000,14 +1030,19 @@ def main():
 
     if len(emp_list) == 1:
         log(f"Starting audit scrape for: {emp_list[0]}")
-        newly_scraped = scrape_single_employee(emp_list[0], from_date, to_date, launch_kwargs, known_keys=known_keys)
+        emp_pending = pending_keys_by_emp.get(emp_list[0].strip().lower(), set())
+        newly_scraped = scrape_single_employee(emp_list[0], from_date, to_date, launch_kwargs, known_keys=known_keys, pending_keys=emp_pending)
     else:
         max_workers = min(8, len(emp_list))
         log(f"⚡ Launching {max_workers} HIGH-SPEED PARALLEL WORKERS to scrape {len(emp_list)} employees simultaneously...")
         from concurrent.futures import ThreadPoolExecutor, as_completed
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             future_to_emp = {
-                executor.submit(scrape_single_employee, emp, from_date, to_date, launch_kwargs, known_keys=known_keys): emp
+                executor.submit(
+                    scrape_single_employee, emp, from_date, to_date, launch_kwargs,
+                    known_keys=known_keys,
+                    pending_keys=pending_keys_by_emp.get(emp.strip().lower(), set())
+                ): emp
                 for emp in emp_list
             }
             for future in as_completed(future_to_emp):
@@ -1015,11 +1050,11 @@ def main():
                 try:
                     emp_recs = future.result()
                     newly_scraped.extend(emp_recs)
-                    log(f"✅ Finished [{emp_done}]: collected {len(emp_recs)} new records.")
+                    log(f"✅ Finished [{emp_done}]: collected {len(emp_recs)} new/refreshed records.")
                 except Exception as exc:
                     log(f"❌ Error during scrape for [{emp_done}]: {exc}", "ERROR")
 
-    # Combine existing records with newly scraped records safely
+    # Combine existing records with newly scraped records safely (preserving Update Count)
     if existing_records:
         records_dict = {}
         for r in existing_records:
@@ -1027,6 +1062,12 @@ def main():
             date_k = str(r.get("Grid Date", "")).strip()
             rem_k = str(r.get("Grid Remark", "")).strip()
             key = f"{emp_k}|{date_k}|{rem_k}"
+            try:
+                uc = int(float(r.get("Update Count", 1)))
+                if uc < 1: uc = 1
+            except Exception:
+                uc = 1
+            r["Update Count"] = uc
             records_dict[key] = r
             
         for r in newly_scraped:
@@ -1034,11 +1075,17 @@ def main():
             date_k = str(r.get("Grid Date", "")).strip()
             rem_k = str(r.get("Grid Remark", "")).strip()
             key = f"{emp_k}|{date_k}|{rem_k}"
+            if key in records_dict:
+                r["Update Count"] = records_dict[key].get("Update Count", 1)
+            else:
+                r["Update Count"] = 1
             records_dict[key] = r
             
         scraped_records = list(records_dict.values())
-        log(f"✨ Total combined records after incremental update: {len(scraped_records)} ({len(newly_scraped)} newly added).")
+        log(f"✨ Total combined records after incremental update: {len(scraped_records)} ({len(newly_scraped)} new/refreshed).")
     else:
+        for r in newly_scraped:
+            r["Update Count"] = 1
         scraped_records = newly_scraped
 
     # --- Post-Processing & Report Generation ---
@@ -1098,11 +1145,18 @@ def main():
     df['dt_lastmod'] = df['Last Modified Date'].apply(parse_date_robustly)
     df['dt_grid'] = df['Grid Date'].apply(parse_date_robustly)
 
-    # Deduplicate multiple updates on the same ticket by the same employee (keep newest update)
+    # Deduplicate multiple updates on the same ticket by the same employee (keep newest update, sum Update Count)
+    if 'Update Count' not in df.columns:
+        df['Update Count'] = 1
+    df['Update Count'] = pd.to_numeric(df['Update Count'], errors='coerce').fillna(1).astype(int)
     df['_sort_ts'] = df['dt_grid'].fillna(df['dt_lastmod'])
     df = df.sort_values(by='_sort_ts', ascending=False).reset_index(drop=True)
     has_tkt_mask = df['Ticket Number'].notna() & (df['Ticket Number'].astype(str).str.strip() != '') & (df['Ticket Number'].astype(str).str.strip().str.lower() != 'nan')
-    df_with_tkt = df[has_tkt_mask].drop_duplicates(subset=['Ticket Number', 'Target Employee'], keep='first')
+    df_with_tkt_raw = df[has_tkt_mask].copy()
+    if not df_with_tkt_raw.empty:
+        update_sums = df_with_tkt_raw.groupby(['Ticket Number', 'Target Employee'])['Update Count'].transform('sum')
+        df_with_tkt_raw['Update Count'] = update_sums
+    df_with_tkt = df_with_tkt_raw.drop_duplicates(subset=['Ticket Number', 'Target Employee'], keep='first')
     df_no_tkt = df[~has_tkt_mask]
     df = pd.concat([df_with_tkt, df_no_tkt], ignore_index=True)
     df.drop(columns=['_sort_ts'], inplace=True, errors='ignore')
@@ -1433,23 +1487,27 @@ def main():
                 tot = len(grp)
                 if tot == 0:
                     continue  # Exclude day-off technicians (0 tickets)
+                tot_updates = int(pd.to_numeric(grp["Update Count"], errors="coerce").fillna(1).sum()) if "Update Count" in grp.columns else tot
                 solved = grp["Is_Solved_Val"].sum()
                 rate = f"{(solved / tot * 100):.1f}%" if tot > 0 else "0.0%"
                 summary_rows.append({
                     "Employee Name": emp,
-                    "Total Scraped Tickets": tot,
+                    "Unique Tickets": tot,
+                    "Total Audit Updates": tot_updates,
                     "Solved / Handled Count": solved,
                     "Solution Rate %": rate
                 })
                 
             team_summary_df = pd.DataFrame(summary_rows)
             tot_tickets_team = len(df)
+            tot_updates_team = int(pd.to_numeric(df["Update Count"], errors="coerce").fillna(1).sum()) if "Update Count" in df.columns else tot_tickets_team
             tot_solved_team = df["Is_Solved_Val"].sum()
             team_rate_val = f"{(tot_solved_team / tot_tickets_team * 100):.1f}%" if tot_tickets_team > 0 else "0.0%"
             
             total_team_row = pd.DataFrame([{
                 "Employee Name": "GRAND TOTAL (ALL TEAM)",
-                "Total Scraped Tickets": tot_tickets_team,
+                "Unique Tickets": tot_tickets_team,
+                "Total Audit Updates": tot_updates_team,
                 "Solved / Handled Count": tot_solved_team,
                 "Solution Rate %": team_rate_val
             }])

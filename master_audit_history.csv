@@ -37309,7 +37309,7 @@ Change Status: In Progress To On Hold By I:Ajit Shrestha
 I:Ajit Shrestha
 (05 Dec 2026 12:52:10 PM) :
 According to the customer on call he is not available today. He requested to visit tomorrow. Called @9863193452",1d 25m,1d 25m,Other / In Progress (On Hold),Case :   has been updated by Ajit Shrestha,General / Other Issues,05 Dec 2026,1.0
-Sabin Giri,05 Dec 2026 12:45 PM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : wifi 6 + net tv box change   has been updated by Sabin Giri,wifi 6 + net tv box change,TKT1417268,Surya Chhetri,On Hold,None,Surya Chhetri,9851143071,General / Other Issues,,04 Dec 2026 04:36:41 PM,,,9851143071,04 Dec 2026 04:36:41 PM,05 Dec 2026 12:45:50 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"National College of Management & Technical Science - Management school P8J9+V4P Kathmandu 44611, Bag",surajbc140@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Biraj Thapa,Sabin Giri,6,L16-4,,"Previous Remark
+Sabin Giri,05 Dec 2026 12:45 PM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : wifi 6 + net tv box change   has been updated by Sabin Giri,wifi 6 + net tv box change,TKT1417268,Surya Chhetri,On Hold,,Surya Chhetri,9851143071,General / Other Issues,,04 Dec 2026 04:36:41 PM,,,9851143071,04 Dec 2026 04:36:41 PM,05 Dec 2026 12:45:50 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"National College of Management & Technical Science - Management school P8J9+V4P Kathmandu 44611, Bag",surajbc140@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Biraj Thapa,Sabin Giri,6,L16-4,,"Previous Remark
 
 
 
@@ -37411,64 +37411,292 @@ Call not received 9851143071",20h 9m,20h 9m,Other / In Progress (On Hold),Case :
 Sunil Chaudhary,05 Dec 2026 12:37 PM,Zg1bIUI+iSmQ1fi360NaxA==,Sunil Chaudhary,Case,Update,,Case : no light in   has been updated by Sunil Chaudhary,no light in,TKT1417791,Tara Paudel,In Progress,Phone,Tara Paudel,9841571674,Hardware Damage / Malfunction,,05 Dec 2026 02:11:35 PM,,,9841571674,05 Dec 2026 09:00:20 AM,05 Dec 2026 02:11:35 PM,Active,27.69458,Hardware Damage / Malfunction,Layer 1-User,Laxman Koirala,Medium,,"chundevi dahachowk, Bagmati, Central, Nepal",,Router Damage Issue,,,,,Roshan Yadav (L1 Support),Rikesh Shrestha,6,A11-CDB6,85.247311,"Previous Remark
 
 
-I:Roshan Yadav (L1 Support) (05 Dec 2026 09:00:20 AM) : Case Assign to L1 Support By I:Roshan Yadav (L1 Support)
+
+I:Roshan Yadav (L1 Support)
+(05 Dec 2026 09:00:20 AM) :
+Case Assign to L1 Support By I:Roshan Yadav (L1 Support)
 
 
-I:Roshan Yadav (L1 Support) (05 Dec 2026 09:00:20 AM) : @9841571674, Issue- As per client no light in onu router. Suggested to reconnect adaptor in different multiple board & do router power button off, on . As per client adaptor is fine but no light in onu router. It's seems router faculty damage So please follow-up once, Thank You!!
 
 
-I:Krishna Yadav (L1 Support) (05 Dec 2026 09:02:50 AM) : Case Assign to Laxman Koirala By I:Krishna Yadav (L1 Support) Previously Assigned :- L1 Support
 
 
-I:Krishna Yadav (L1 Support) (05 Dec 2026 09:02:50 AM) : Dear Team, As per the client, there are no indicator lights on the ONU router. The client has been advised to reconnect the adapter to a different power socket and turn the router OFF and ON. However, the issue persists, and the client confirmed that the adapter is working fine. The router may be faulty. Therefore, please arrange a field team visit to the client's location for further inspection and necessary support. @9841571674 Thank you!
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Case Assign to L1 Support By I:Sunil Chaudhary Previously Assigned :- Laxman Koirala
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Change Status: In Progress To On Hold By I:Sunil Chaudhary
+
+I:Roshan Yadav (L1 Support)
+(05 Dec 2026 09:00:20 AM) :
+@9841571674,
+
+Issue- As per client no light in onu router.
+
+Suggested to reconnect adaptor in different multiple board & do router power button off, on . As per client adaptor is fine but no light in onu router. It's seems router faculty damage So please follow-up once, Thank You!!
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Customer call is not connecting please do as needful 9841571674
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Case Assign to Laxman Koirala By I:Rikesh Shrestha Previously Assigned :- L1 Support
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Change Status: On Hold To In Progress By I:Rikesh Shrestha
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Dear Team, Client has been followed up <9841571674>. client will be available after 4 pm so please visit after 4 pm Thank You!","Previous Remark
 
 
-I:Roshan Yadav (L1 Support) (05 Dec 2026 09:00:20 AM) : Case Assign to L1 Support By I:Roshan Yadav (L1 Support)
+
+I:Krishna Yadav (L1 Support)
+(05 Dec 2026 09:02:50 AM) :
+Case Assign to Laxman Koirala By I:Krishna Yadav (L1 Support) Previously Assigned :- L1 Support
 
 
-I:Roshan Yadav (L1 Support) (05 Dec 2026 09:00:20 AM) : @9841571674, Issue- As per client no light in onu router. Suggested to reconnect adaptor in different multiple board & do router power button off, on . As per client adaptor is fine but no light in onu router. It's seems router faculty damage So please follow-up once, Thank You!!
 
 
-I:Krishna Yadav (L1 Support) (05 Dec 2026 09:02:50 AM) : Case Assign to Laxman Koirala By I:Krishna Yadav (L1 Support) Previously Assigned :- L1 Support
 
 
-I:Krishna Yadav (L1 Support) (05 Dec 2026 09:02:50 AM) : Dear Team, As per the client, there are no indicator lights on the ONU router. The client has been advised to reconnect the adapter to a different power socket and turn the router OFF and ON. However, the issue persists, and the client confirmed that the adapter is working fine. The router may be faulty. Therefore, please arrange a field team visit to the client's location for further inspection and necessary support. @9841571674 Thank you!
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Case Assign to L1 Support By I:Sunil Chaudhary Previously Assigned :- Laxman Koirala
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Change Status: In Progress To On Hold By I:Sunil Chaudhary
+
+I:Krishna Yadav (L1 Support)
+(05 Dec 2026 09:02:50 AM) :
+Dear Team,
+As per the client, there are no indicator lights on the ONU router. The client has been advised to reconnect the adapter to a different power socket and turn the router OFF and ON. However, the issue persists, and the client confirmed that the adapter is working fine.
+The router may be faulty. Therefore, please arrange a field team visit to the client's location for further inspection and necessary support.
+@9841571674
+Thank you!
 
 
-I:Sunil Chaudhary (05 Dec 2026 12:37:39 PM) : Customer call is not connecting please do as needful 9841571674
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Case Assign to Laxman Koirala By I:Rikesh Shrestha Previously Assigned :- L1 Support
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Change Status: On Hold To In Progress By I:Rikesh Shrestha
 
 
-I:Rikesh Shrestha (05 Dec 2026 02:11:35 PM) : Dear Team, Client has been followed up <9841571674>. client will be available after 4 pm so please visit after 4 pm Thank You!",N/A,3h 36m,Other / In Progress (In Progress),Case : no light in   has been updated by Sunil Chaudhary,General / Other Issues,05 Dec 2026,1.0
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Case Assign to L1 Support By I:Sunil Chaudhary Previously Assigned :- Laxman Koirala
+
+
+
+
+
+
+
+
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Change Status: In Progress To On Hold By I:Sunil Chaudhary
+
+
+
+
+
+
+
+
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Customer call is not connecting please do as needful 9841571674
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Case Assign to Laxman Koirala By I:Rikesh Shrestha Previously Assigned :- L1 Support
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Change Status: On Hold To In Progress By I:Rikesh Shrestha
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Dear Team,
+Client has been followed up <9841571674>.
+client will be available after 4 pm
+so please visit after 4 pm
+Thank You!","Previous Remark
+
+
+
+I:Roshan Yadav (L1 Support)
+(05 Dec 2026 09:00:20 AM) :
+Case Assign to L1 Support By I:Roshan Yadav (L1 Support)
+
+
+
+
+
+
+
+
+
+
+
+I:Roshan Yadav (L1 Support)
+(05 Dec 2026 09:00:20 AM) :
+@9841571674,
+
+Issue- As per client no light in onu router.
+
+Suggested to reconnect adaptor in different multiple board & do router power button off, on . As per client adaptor is fine but no light in onu router. It's seems router faculty damage So please follow-up once, Thank You!!
+
+
+
+
+
+
+
+
+
+
+
+I:Krishna Yadav (L1 Support)
+(05 Dec 2026 09:02:50 AM) :
+Case Assign to Laxman Koirala By I:Krishna Yadav (L1 Support) Previously Assigned :- L1 Support
+
+
+
+
+
+
+
+
+
+
+
+I:Krishna Yadav (L1 Support)
+(05 Dec 2026 09:02:50 AM) :
+Dear Team,
+As per the client, there are no indicator lights on the ONU router. The client has been advised to reconnect the adapter to a different power socket and turn the router OFF and ON. However, the issue persists, and the client confirmed that the adapter is working fine.
+The router may be faulty. Therefore, please arrange a field team visit to the client's location for further inspection and necessary support.
+@9841571674
+Thank you!
+
+
+
+
+
+
+
+
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Case Assign to L1 Support By I:Sunil Chaudhary Previously Assigned :- Laxman Koirala
+
+
+
+
+
+
+
+
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Change Status: In Progress To On Hold By I:Sunil Chaudhary
+
+
+
+
+
+
+
+
+
+
+
+I:Sunil Chaudhary
+(05 Dec 2026 12:37:39 PM) :
+Customer call is not connecting please do as needful 9841571674
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Case Assign to Laxman Koirala By I:Rikesh Shrestha Previously Assigned :- L1 Support
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Change Status: On Hold To In Progress By I:Rikesh Shrestha
+
+
+
+
+
+
+
+
+
+
+
+I:Rikesh Shrestha
+(05 Dec 2026 02:11:35 PM) :
+Dear Team,
+Client has been followed up <9841571674>.
+client will be available after 4 pm
+so please visit after 4 pm
+Thank You!",N/A,3h 36m,Other / In Progress (In Progress),Case : no light in   has been updated by Sunil Chaudhary,General / Other Issues,05 Dec 2026,1.0
 Sanjeev Giri,05 Dec 2026 12:36 PM,e9R6tm2jVXzJtWahLoJ2dw==,Sanjeev Giri,Case,Update,,Case : Wifi 6 upgrade  has been updated by Sanjeev Giri,Wifi 6 upgrade,TKT1417371,kamal bhujel,On Hold,Phone,kamal bhujel,9861997954,General / Other Issues,,04 Dec 2026 05:35:23 PM,,,KLK9861997954,04 Dec 2026 05:35:23 PM,05 Dec 2026 12:36:53 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"manamaiju , near miscro buspark baikunthapuri , kuldevta marga - Kathmandu Metropolitan, Kathmandu,",test@test.com,Router Upgrade  Wi-Fi 6,,,,,Sagar Khadka,Sanjeev Giri,6,L45-1,,"Previous Remark
 
 
@@ -37661,28 +37889,100 @@ Sunil Chaudhary,05 Dec 2026 11:15 AM,Zg1bIUI+iSmQ1fi360NaxA==,Sunil Chaudhary,Ca
 Chandramani Tharu,05 Dec 2026 11:08 AM,atwz5SElGeKMz8qxsp3b6c34SBAfIMR+,Chandramani Tharu,Case,Update,,Case : Router upgrade   has been updated by Chandramani Tharu,Router upgrade,TKT1417316,Sanif Kandel,On Hold,Phone,Sanif Kandel,9864400812,General / Other Issues,,04 Dec 2026 05:00:53 PM,,,9864400812,04 Dec 2026 05:00:53 PM,05 Dec 2026 11:08:07 AM,Active,27.69528,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"Kathmandu 44600 Near by Apollo International College AIC, Bagmati, Central, Nepal",sanifkandel12345@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Susmita Thapa,Chandramani Tharu,6,L50-5,85.335081,"Previous Remark
 
 
-I:Susmita Thapa (04 Dec 2026 05:00:53 PM) : Case Assign to Laxman Koirala By I:Susmita Thapa
+
+I:Susmita Thapa
+(04 Dec 2026 05:00:53 PM) :
+Case Assign to Laxman Koirala By I:Susmita Thapa
 
 
-I:Susmita Thapa (04 Dec 2026 05:00:53 PM) : customer has already paid // processed wifi6@9864400812
 
 
-I:Chandramani Tharu (05 Dec 2026 11:08:07 AM) : Change Status: In Progress To On Hold By I:Chandramani Tharu
 
 
-I:Chandramani Tharu (05 Dec 2026 11:08:07 AM) : Called client is not at the location @9864400812","Previous Remark
 
 
-I:Susmita Thapa (04 Dec 2026 05:00:53 PM) : Case Assign to Laxman Koirala By I:Susmita Thapa
 
 
-I:Susmita Thapa (04 Dec 2026 05:00:53 PM) : customer has already paid // processed wifi6@9864400812
+
+I:Susmita Thapa
+(04 Dec 2026 05:00:53 PM) :
+customer has already paid // processed wifi6@9864400812
 
 
-I:Chandramani Tharu (05 Dec 2026 11:08:07 AM) : Change Status: In Progress To On Hold By I:Chandramani Tharu
 
 
-I:Chandramani Tharu (05 Dec 2026 11:08:07 AM) : Called client is not at the location @9864400812",18h 7m,18h 7m,Other / In Progress (On Hold),Case : Router upgrade   has been updated by Chandramani Tharu,WiFi 6 Upgrade,05 Dec 2026,2.0
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(05 Dec 2026 11:08:07 AM) :
+Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(05 Dec 2026 11:08:07 AM) :
+Called client is not at the location @9864400812","Previous Remark
+
+
+
+I:Susmita Thapa
+(04 Dec 2026 05:00:53 PM) :
+Case Assign to Laxman Koirala By I:Susmita Thapa
+
+
+
+
+
+
+
+
+
+
+
+I:Susmita Thapa
+(04 Dec 2026 05:00:53 PM) :
+customer has already paid // processed wifi6@9864400812
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(05 Dec 2026 11:08:07 AM) :
+Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(05 Dec 2026 11:08:07 AM) :
+Called client is not at the location @9864400812",18h 7m,18h 7m,Other / In Progress (On Hold),Case : Router upgrade   has been updated by Chandramani Tharu,WiFi 6 Upgrade,05 Dec 2026,2.0
 Sabin Giri,05 Dec 2026 11:08 AM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : Wifi 6   has been updated by Sabin Giri,Wifi 6,TKT1417096,Dipendra Ghale,Completed,Follow Up,Dipendra Ghale,9813390566,General / Other Issues,,05 Dec 2026 11:08:51 AM,,,9813390566,04 Dec 2026 02:56:35 PM,05 Dec 2026 11:08:51 AM,Active,27.728604,General / Other Issues,Layer 1-User,L1  Support,High,,"near PS Complex P8JR+762, Banshidhar Marg, Kathmandu 44600, Bagmati, Central, Nepal",deependraghale3@gmail.com,Router Upgrade  Wi-Fi 6,,06:12 hour,,,Kusum Gurung,Sabin Giri,6,L29-7,85.340918,"Sabin Giri
 (05 Dec 2026 11:08:51 AM) :
 TKT1417096

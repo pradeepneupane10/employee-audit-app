@@ -38450,135 +38450,832 @@ Change Status: In Progress To On Hold By I:Sanjeev Giri
 I:Sanjeev Giri
 (06 Dec 2026 09:43:32 AM) :
 Clint wasn't recieving calls on available number",1d 15h 50m,1d 15h 50m,Other / In Progress (On Hold),Case : wifi 6  has been updated by Sanjeev Giri,WiFi 6 Upgrade,06 Dec 2026,1.0
+Sabin Giri,06 Dec 2026 10:15 AM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case :  wifi 6  has been updated by Sabin Giri,wifi 6,TKT1417859,karma Lama,Completed,Phone,karma Lama,9742921217,General / Other Issues,,06 Dec 2026 10:15:55 AM,,,9742921217,05 Dec 2026 10:24:58 AM,06 Dec 2026 10:15:55 AM,Active,,General / Other Issues,Layer 1-User,L1  Support,High,,"Narayantar	Dhakal Dairy, Bagmati, Central, Nepal",,Router Upgrade  Wi-Fi 6,,09:36 hour,,,Nisha Joshi,Sabin Giri,6,L26-1,,"Sabin Giri
+                                                    (06 Dec 2026 10:15:55 AM) : 
+                                                    TKT1417859
+9742921217
+karma Lama
+MAC:900EB3B2F919(new)
+MAC:D0765858312D(old)
+Skycom to nettv
+TKT1417859
+9742921217
+karma Lama
+S/N: ALCLFE431895(new)
+ALCLB279718C(old)
+Wifi 6 upgrade
+                                                    
+                                                
+                                            
+		
+			
+                                            
+		
+	
+                                    
+                                
+                                
+		
+                                        Remark
+                                        
+                                        
+                                        
+                                    
+	
+	
+                            
+
+
+    /* Apply the element you want to drag/resize */ .drsElement {
+        position: absolute;
+        border: 1px solid #333;
+    }
+
+    .drsMoveHandle {
+        height: 20px;
+        background-color: #CCC;
+        border-bottom: 1px solid #666;
+        cursor: move;
+        padding: 5px 20px;
+    }
+
+    .dragresize {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        font-size: 1px;
+        background: #EEE;
+        border: 1px solid #333;
+    }
+
+    .dragresize-tl {
+        top: -8px;
+        left: -8px;
+        cursor: nw-resize;
+    }
+
+    .dragresize-tr {
+        top: -8px;
+        right: -8px;
+        cursor: ne-resize;
+    }
+
+    .dragresize-bl {
+        bottom: -8px;
+        left: -8px;
+        cursor: sw-resize;
+    }
+
+    .dragresize-br {
+        bottom: -8px;
+        right: -8px;
+        cursor: se-resize;
+    }
+
+
+    //<![CDATA[
+
+    // Using DragResize is simple!
+    // You first declare a new DragResize() object, passing its own name and an object
+    // whose keys constitute optional parameters/settings:
+
+    var dragresize = new DragResize('dragresize',
+        { minWidth: 50, minHeight: 50, minLeft: 20, minTop: 20, maxLeft: 600, maxTop: 600 });
+
+    // Optional settings/properties of the DragResize object are:
+    //  enabled: Toggle whether the object is active.
+    //  handles[]: An array of drag handles to use (see the .JS file).
+    //  minWidth, minHeight: Minimum size to which elements are resized (in pixels).
+    //  minLeft, maxLeft, minTop, maxTop: Bounding box (in pixels).
+
+    // Next, you must define two functions, isElement and isHandle. These are passed
+    // a given DOM element, and must ""return true"" if the element in question is a
+    // draggable element or draggable handle. Here, I'm checking for the CSS classname
+    // of the elements, but you have have any combination of conditions you like:
+
+    dragresize.isElement = function (elm) {
+        if (elm.className && elm.className.indexOf('drsElement') > -1) return true;
+    };
+    dragresize.isHandle = function (elm) {
+        if (elm.className && elm.className.indexOf('drsMoveHandle') > -1) return true;
+    };
+
+    // You can define optional functions that are called as elements are dragged/resized.
+    // Some are passed true if the source event was a resize, or false if it's a drag.
+    // The focus/blur events are called as handles are added/removed from an object,
+    // and the others are called as users drag, move and release the object's handles.
+    // You might use these to examine the properties of the DragResize object to sync
+    // other page elements, etc.
+
+    dragresize.ondragfocus = function () { };
+    dragresize.ondragstart = function (isResize) { };
+    dragresize.ondragmove = function (isResize) { };
+    dragresize.ondragend = function (isResize) { };
+    dragresize.ondragblur = function () { };
+
+    // Finally, you must apply() your DragResize object to a DOM node; all children of this
+    // node will then be made draggable. Here, I'm applying to the entire document.
+    dragresize.apply(document);
+
+    //]]>
+
+
+
+
+    jQuery.cookie = function (name, value, options) {
+        if (typeof value != 'undefined') { // name and value given, set cookie
+            options = options || {};
+            if (value === null) {
+                value = '';
+                options.expires = -1;
+            }
+            var expires = '';
+            if (options.expires && (typeof options.expires == 'number' || options.expires.toUTCString)) {
+                var date;
+                if (typeof options.expires == 'number') {
+                    date = new Date();
+                    date.setTime(date.getTime() + (options.expires * 24 * 60 * 60 * 1000));
+                } else {
+                    date = options.expires;
+                }
+                expires = '; expires=' + date.toUTCString(); // use expires attribute, max-age is not supported by IE
+            }
+            // CAUTION: Needed to parenthesize options.path and options.domain
+            // in the following expressions, otherwise they evaluate to undefined
+            // in the packed version for some reason...
+            var path = options.path ? '; path=' + (options.path) : '';
+            var domain = options.domain ? '; domain=' + (options.domain) : '';
+            var secure = options.secure ? '; secure' : '';
+            document.cookie = [name, '=', encodeURIComponent(value), expires, path, domain, secure].join('');
+        } else { // only name given, get cookie
+            var cookieValue = null;
+            if (document.cookie && document.cookie != '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = jQuery.trim(cookies[i]);
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    };
+
+    try {
+
+        $(document).ready(function () {
+            if ($("".alter_col"").val() != null) {
+                $(""#tagshow"").show();
+                $(""#taghide"").hide();
+            }
+            else {
+                $(""#tagshow"").hide();
+                $(""#taghide"").show();
+            }
+
+            //$('span[rel=tooltip]').mouseover(function(e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function(e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function() { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
+
+            try {
+                $(""img[title],input[title],a[title],span[title]"").poshytip({
+                    className: ""tip-darkgray"",
+                    bgImageFrameSize: 9
+                });
+                $(""area"").poshytip({
+                    className: ""tip-darkgray"",
+                    bgImageFrameSize: 9
+                });
+            } catch (err) {
+                WriteErrorlog(""Error in master page ready :"" + err);
+            }
+            var isAbsoluteURI = new RegExp('^(?:[a-z]+:)?//', 'i');
+            try {
+                $.ajaxSetup({
+                    beforeSend: function (xhr) {
+                        if (!isAbsoluteURI.test(this.url)) {
+                            //only add header to relative URLs
+                            xhr.setRequestHeader(
+                                'x-RequestVerificationToken',
+                                $('input[name=""__RequestVerificationToken""]').val()
+                            );
+                        }
+                    }
+                });
+            }
+            catch (er) {
+            }
+        });
+
+        Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(BeginRequestHandlerMstr);
+        Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(EndRequestHandlerMstr);
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandlerMstrErr);
+        function BeginRequestHandlerMstr(sender, args) {
+            var elem = args.get_postBackElement();
+            fadeIt(0);
+            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
+        }
+        function EndRequestHandlerMstrErr(sender, args) {
+            fadeIt(1);
+            if (args.get_error() != null) {
+                //alert(args.get_error().message);
+                var errorMessage;
+                if (args.get_response().get_statusCode() == '200') {
+                    errorMessage = ""Something went wrong, Please try again. ("" + args.get_error().message + "")"";
+                    WriteErrorlog(errorMessage);
+                }
+                else {
+                    // Error occurred somewhere other than the server page.
+                    errorMessage = 'Request not completed. Please check your connection and try again.(' + args.get_error().message + ')';
+                }
+                args.set_errorHandled(true);
+                alert(errorMessage);
+            }
+            ShowNepaliCal();
+            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
+        }
+        function EndRequestHandlerMstr(sender, args) {
+            try {
+
+                fadeIt(1);
+                $(document).ready(function () {
+                    //$('span[title]').mouseover(function (e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function (e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function () { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
+
+                    $(""img[title],input[title],a[title],span[title]"").poshytip({
+                        className: ""tip-darkgray"",
+                        bgImageFrameSize: 9
+                    });
+                    $(""area"").poshytip({
+                        className: ""tip-darkgray"",
+                        bgImageFrameSize: 9
+                    });
+                    if ($("".alter_col"").val() != null) {
+                        $(""#tagshow"").show();
+                        $(""#taghide"").hide();
+                    }
+                    else {
+                        $(""#tagshow"").hide();
+                        $(""#taghide"").show();
+                    }
+
+                });
+            } catch (err) {
+                WriteErrorlog(""Error in Endrequest handler master page :"" + err);
+                alert(err);
+            }
+            //ActivateAlertDiv('hidden', 'AlertDiv', '');
+        }
+        function fadeIt(f) {
+            if (f == 0) {
+                $(""#dvOnProcess"").show();
+            }
+            else {
+                $(""#dvOnProcess"").hide();
+            }
+        }
+    }
+    catch (err) {
+        WriteErrorlog(""Error in requset handler in master :"" + err);
+    }
+
+    (function () {
+
+        var original = document.title;
+        var timeout;
+
+        window.coders = function (newMsg, howManyTimes) {
+            function step() {
+                document.title = (document.title == original) ? newMsg : original;
+
+                if (--howManyTimes > 0) {
+                    timeout = setTimeout(step, 1000);
+                };
+            };
+
+            howManyTimes = parseInt(howManyTimes);
+
+            if (isNaN(howManyTimes)) {
+                howManyTimes = 5;
+            };
+
+            cancelcoders(timeout);
+            step();
+        };
+
+        window.cancelcoders = function () {
+            clearTimeout(timeout);
+            document.title = original;
+        };
+
+    }());","Sabin Giri
+                                                    (06 Dec 2026 10:15:55 AM) : 
+                                                    TKT1417859
+9742921217
+karma Lama
+MAC:900EB3B2F919(new)
+MAC:D0765858312D(old)
+Skycom to nettv
+TKT1417859
+9742921217
+karma Lama
+S/N: ALCLFE431895(new)
+ALCLB279718C(old)
+Wifi 6 upgrade
+                                                    
+                                                
+                                            
+		
+			
+                                            
+		
+	
+                                    
+                                
+                                
+		
+                                        Remark
+                                        
+                                        
+                                        
+                                    
+	
+	
+                            
+
+
+    /* Apply the element you want to drag/resize */ .drsElement {
+        position: absolute;
+        border: 1px solid #333;
+    }
+
+    .drsMoveHandle {
+        height: 20px;
+        background-color: #CCC;
+        border-bottom: 1px solid #666;
+        cursor: move;
+        padding: 5px 20px;
+    }
+
+    .dragresize {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        font-size: 1px;
+        background: #EEE;
+        border: 1px solid #333;
+    }
+
+    .dragresize-tl {
+        top: -8px;
+        left: -8px;
+        cursor: nw-resize;
+    }
+
+    .dragresize-tr {
+        top: -8px;
+        right: -8px;
+        cursor: ne-resize;
+    }
+
+    .dragresize-bl {
+        bottom: -8px;
+        left: -8px;
+        cursor: sw-resize;
+    }
+
+    .dragresize-br {
+        bottom: -8px;
+        right: -8px;
+        cursor: se-resize;
+    }
+
+
+    //<![CDATA[
+
+    // Using DragResize is simple!
+    // You first declare a new DragResize() object, passing its own name and an object
+    // whose keys constitute optional parameters/settings:
+
+    var dragresize = new DragResize('dragresize',
+        { minWidth: 50, minHeight: 50, minLeft: 20, minTop: 20, maxLeft: 600, maxTop: 600 });
+
+    // Optional settings/properties of the DragResize object are:
+    //  enabled: Toggle whether the object is active.
+    //  handles[]: An array of drag handles to use (see the .JS file).
+    //  minWidth, minHeight: Minimum size to which elements are resized (in pixels).
+    //  minLeft, maxLeft, minTop, maxTop: Bounding box (in pixels).
+
+    // Next, you must define two functions, isElement and isHandle. These are passed
+    // a given DOM element, and must ""return true"" if the element in question is a
+    // draggable element or draggable handle. Here, I'm checking for the CSS classname
+    // of the elements, but you have have any combination of conditions you like:
+
+    dragresize.isElement = function (elm) {
+        if (elm.className && elm.className.indexOf('drsElement') > -1) return true;
+    };
+    dragresize.isHandle = function (elm) {
+        if (elm.className && elm.className.indexOf('drsMoveHandle') > -1) return true;
+    };
+
+    // You can define optional functions that are called as elements are dragged/resized.
+    // Some are passed true if the source event was a resize, or false if it's a drag.
+    // The focus/blur events are called as handles are added/removed from an object,
+    // and the others are called as users drag, move and release the object's handles.
+    // You might use these to examine the properties of the DragResize object to sync
+    // other page elements, etc.
+
+    dragresize.ondragfocus = function () { };
+    dragresize.ondragstart = function (isResize) { };
+    dragresize.ondragmove = function (isResize) { };
+    dragresize.ondragend = function (isResize) { };
+    dragresize.ondragblur = function () { };
+
+    // Finally, you must apply() your DragResize object to a DOM node; all children of this
+    // node will then be made draggable. Here, I'm applying to the entire document.
+    dragresize.apply(document);
+
+    //]]>
+
+
+
+
+    jQuery.cookie = function (name, value, options) {
+        if (typeof value != 'undefined') { // name and value given, set cookie
+            options = options || {};
+            if (value === null) {
+                value = '';
+                options.expires = -1;
+            }
+            var expires = '';
+            if (options.expires && (typeof options.expires == 'number' || options.expires.toUTCString)) {
+                var date;
+                if (typeof options.expires == 'number') {
+                    date = new Date();
+                    date.setTime(date.getTime() + (options.expires * 24 * 60 * 60 * 1000));
+                } else {
+                    date = options.expires;
+                }
+                expires = '; expires=' + date.toUTCString(); // use expires attribute, max-age is not supported by IE
+            }
+            // CAUTION: Needed to parenthesize options.path and options.domain
+            // in the following expressions, otherwise they evaluate to undefined
+            // in the packed version for some reason...
+            var path = options.path ? '; path=' + (options.path) : '';
+            var domain = options.domain ? '; domain=' + (options.domain) : '';
+            var secure = options.secure ? '; secure' : '';
+            document.cookie = [name, '=', encodeURIComponent(value), expires, path, domain, secure].join('');
+        } else { // only name given, get cookie
+            var cookieValue = null;
+            if (document.cookie && document.cookie != '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = jQuery.trim(cookies[i]);
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+    };
+
+    try {
+
+        $(document).ready(function () {
+            if ($("".alter_col"").val() != null) {
+                $(""#tagshow"").show();
+                $(""#taghide"").hide();
+            }
+            else {
+                $(""#tagshow"").hide();
+                $(""#taghide"").show();
+            }
+
+            //$('span[rel=tooltip]').mouseover(function(e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function(e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function() { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
+
+            try {
+                $(""img[title],input[title],a[title],span[title]"").poshytip({
+                    className: ""tip-darkgray"",
+                    bgImageFrameSize: 9
+                });
+                $(""area"").poshytip({
+                    className: ""tip-darkgray"",
+                    bgImageFrameSize: 9
+                });
+            } catch (err) {
+                WriteErrorlog(""Error in master page ready :"" + err);
+            }
+            var isAbsoluteURI = new RegExp('^(?:[a-z]+:)?//', 'i');
+            try {
+                $.ajaxSetup({
+                    beforeSend: function (xhr) {
+                        if (!isAbsoluteURI.test(this.url)) {
+                            //only add header to relative URLs
+                            xhr.setRequestHeader(
+                                'x-RequestVerificationToken',
+                                $('input[name=""__RequestVerificationToken""]').val()
+                            );
+                        }
+                    }
+                });
+            }
+            catch (er) {
+            }
+        });
+
+        Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(BeginRequestHandlerMstr);
+        Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(EndRequestHandlerMstr);
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandlerMstrErr);
+        function BeginRequestHandlerMstr(sender, args) {
+            var elem = args.get_postBackElement();
+            fadeIt(0);
+            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
+        }
+        function EndRequestHandlerMstrErr(sender, args) {
+            fadeIt(1);
+            if (args.get_error() != null) {
+                //alert(args.get_error().message);
+                var errorMessage;
+                if (args.get_response().get_statusCode() == '200') {
+                    errorMessage = ""Something went wrong, Please try again. ("" + args.get_error().message + "")"";
+                    WriteErrorlog(errorMessage);
+                }
+                else {
+                    // Error occurred somewhere other than the server page.
+                    errorMessage = 'Request not completed. Please check your connection and try again.(' + args.get_error().message + ')';
+                }
+                args.set_errorHandled(true);
+                alert(errorMessage);
+            }
+            ShowNepaliCal();
+            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
+        }
+        function EndRequestHandlerMstr(sender, args) {
+            try {
+
+                fadeIt(1);
+                $(document).ready(function () {
+                    //$('span[title]').mouseover(function (e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function (e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function () { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
+
+                    $(""img[title],input[title],a[title],span[title]"").poshytip({
+                        className: ""tip-darkgray"",
+                        bgImageFrameSize: 9
+                    });
+                    $(""area"").poshytip({
+                        className: ""tip-darkgray"",
+                        bgImageFrameSize: 9
+                    });
+                    if ($("".alter_col"").val() != null) {
+                        $(""#tagshow"").show();
+                        $(""#taghide"").hide();
+                    }
+                    else {
+                        $(""#tagshow"").hide();
+                        $(""#taghide"").show();
+                    }
+
+                });
+            } catch (err) {
+                WriteErrorlog(""Error in Endrequest handler master page :"" + err);
+                alert(err);
+            }
+            //ActivateAlertDiv('hidden', 'AlertDiv', '');
+        }
+        function fadeIt(f) {
+            if (f == 0) {
+                $(""#dvOnProcess"").show();
+            }
+            else {
+                $(""#dvOnProcess"").hide();
+            }
+        }
+    }
+    catch (err) {
+        WriteErrorlog(""Error in requset handler in master :"" + err);
+    }
+
+    (function () {
+
+        var original = document.title;
+        var timeout;
+
+        window.coders = function (newMsg, howManyTimes) {
+            function step() {
+                document.title = (document.title == original) ? newMsg : original;
+
+                if (--howManyTimes > 0) {
+                    timeout = setTimeout(step, 1000);
+                };
+            };
+
+            howManyTimes = parseInt(howManyTimes);
+
+            if (isNaN(howManyTimes)) {
+                howManyTimes = 5;
+            };
+
+            cancelcoders(timeout);
+            step();
+        };
+
+        window.cancelcoders = function () {
+            clearTimeout(timeout);
+            document.title = original;
+        };
+
+    }());",N/A,23h 50m,Completed (Completed),Case :  wifi 6  has been updated by Sabin Giri,WiFi 6 Upgrade,06 Dec 2026,1.0
+Chandramani Tharu,06 Dec 2026 10:09 AM,atwz5SElGeKMz8qxsp3b6c34SBAfIMR+,Chandramani Tharu,Case,Update,,Case : router upgrade wifi 6  has been updated by Chandramani Tharu,router upgrade wifi 6,TKT1417766,Prem marharjan,On Hold,Phone,Prem marharjan,9860547773,General / Other Issues,,06 Dec 2026 10:09:58 AM,,,9860547773,05 Dec 2026 08:24:32 AM,06 Dec 2026 10:09:58 AM,Active,27.656225,General / Other Issues,Layer 1-User,L1  Support,High,,"Imadol-1, Lalitpur, 27.656378 85.338231, Bagmati, Central, Nepal",,Router Upgrade  Wi-Fi 6,,,,,Bipana Neupane,Chandramani Tharu,6,CDB023,85.338527,"Previous Remark
+
+
+I:Bipana Neupane (05 Dec 2026 08:24:32 AM) : Case Assign to Laxman Koirala By I:Bipana Neupane
+
+
+I:Bipana Neupane (05 Dec 2026 08:24:32 AM) : router upgrade wifi 6 urgent follow up
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Case Assign to L1 Support By I:Chandramani Tharu Previously Assigned :- Laxman Koirala
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Called multiple times still no response @9860547773","Previous Remark
+
+
+I:Bipana Neupane (05 Dec 2026 08:24:32 AM) : Case Assign to Laxman Koirala By I:Bipana Neupane
+
+
+I:Bipana Neupane (05 Dec 2026 08:24:32 AM) : router upgrade wifi 6 urgent follow up
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Case Assign to L1 Support By I:Chandramani Tharu Previously Assigned :- Laxman Koirala
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+I:Chandramani Tharu (06 Dec 2026 10:09:58 AM) : Called multiple times still no response @9860547773",N/A,1d 1h 45m,Other / In Progress (On Hold),Case : router upgrade wifi 6  has been updated by Chandramani Tharu,WiFi 6 Upgrade,06 Dec 2026,1.0
+Chandramani Tharu,06 Dec 2026 10:08 AM,atwz5SElGeKMz8qxsp3b6c34SBAfIMR+,Chandramani Tharu,Case,Update,,Case : wifi 6  has been updated by Chandramani Tharu,wifi 6,TKT1417110,Sujana Khalaniya,On Hold,Self Care,Sujana Khalaniya,9866196550,General / Other Issues,,06 Dec 2026 10:08:24 AM,,,9866196550,04 Dec 2026 03:09:46 PM,06 Dec 2026 10:08:24 AM,Active,27.65456,General / Other Issues,Layer 1-User,L1  Support,High,,"Ganesh Temple,M84V+7JX, Mahalaxmi 44700, Bagmati, Nepal, Nepal",,Router Upgrade  Wi-Fi 6,,,,,Sabina K.C,Chandramani Tharu,6,L36-6,85.34132,"Previous Remark
+
+
+
+I:Sabina K.C
+(04 Dec 2026 03:09:46 PM) :
+Case Assign to Laxman Koirala By I:Sabina K.C
+
+
+
+
+
+
+
+
+
+
+
+I:Sabina K.C
+(04 Dec 2026 03:09:46 PM) :
+Customer wants to upgrade the router to WiFi 6. Field team is required.
+
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Case Assign to L1 Support By I:Chandramani Tharu Previously Assigned :- Laxman Koirala
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Multiple time call. Attempted no response @9866196550","Previous Remark
+
+
+
+I:Sabina K.C
+(04 Dec 2026 03:09:46 PM) :
+Case Assign to Laxman Koirala By I:Sabina K.C
+
+
+
+
+
+
+
+
+
+
+
+I:Sabina K.C
+(04 Dec 2026 03:09:46 PM) :
+Customer wants to upgrade the router to WiFi 6. Field team is required.
+
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Case Assign to L1 Support By I:Chandramani Tharu Previously Assigned :- Laxman Koirala
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Change Status: In Progress To On Hold By I:Chandramani Tharu
+
+
+
+
+
+
+
+
+
+
+
+I:Chandramani Tharu
+(06 Dec 2026 10:08:24 AM) :
+Multiple time call. Attempted no response @9866196550",N/A,1d 18h 58m,Other / In Progress (On Hold),Case : wifi 6  has been updated by Chandramani Tharu,WiFi 6 Upgrade,06 Dec 2026,1.0
 Sanjeev Giri,06 Dec 2026 9:45 AM,e9R6tm2jVXzJtWahLoJ2dw==,Sanjeev Giri,Case,Update,,Case : Wi-Fi 6  has been updated by Sanjeev Giri,Wi-Fi 6,TKT1418088,Uttab sapkota,On Hold,Phone,Uttab sapkota,9823778024,General / Other Issues,,05 Dec 2026 01:18:41 PM,,,9851147030,05 Dec 2026 01:18:41 PM,06 Dec 2026 09:45:40 AM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"prithvi naryan school near, Bagmati, Central, Nepal",,Router Upgrade  Wi-Fi 6,,,,,Susmita Thapa,Sanjeev Giri,6,L50-5,,"Previous Remark
 
 
+I:Susmita Thapa (05 Dec 2026 01:18:41 PM) : Case Assign to Laxman Koirala By I:Susmita Thapa
 
-I:Susmita Thapa
-(05 Dec 2026 01:18:41 PM) :
-Case Assign to Laxman Koirala By I:Susmita Thapa
 
+I:Susmita Thapa (05 Dec 2026 01:18:41 PM) : customer has paid successfully for WiFi 6_444Mbps_12Months_Internet only please do the needful ASAP.@9823778024
 
 
+I:Aakash Shah (05 Dec 2026 05:05:23 PM) : calling for same issue do needful asap. 9823778024
 
 
+I:Sanjeev Giri (06 Dec 2026 09:45:40 AM) : Change Status: In Progress To On Hold By I:Sanjeev Giri
 
 
+I:Sanjeev Giri (06 Dec 2026 09:45:40 AM) : No electricity at client location and client requested to visit tomorrow morning","Previous Remark
 
 
+I:Susmita Thapa (05 Dec 2026 01:18:41 PM) : Case Assign to Laxman Koirala By I:Susmita Thapa
 
 
-I:Susmita Thapa
-(05 Dec 2026 01:18:41 PM) :
-customer has paid successfully for WiFi 6_444Mbps_12Months_Internet only please do the needful ASAP.@9823778024
+I:Susmita Thapa (05 Dec 2026 01:18:41 PM) : customer has paid successfully for WiFi 6_444Mbps_12Months_Internet only please do the needful ASAP.@9823778024
 
 
+I:Aakash Shah (05 Dec 2026 05:05:23 PM) : calling for same issue do needful asap. 9823778024
 
 
+I:Sanjeev Giri (06 Dec 2026 09:45:40 AM) : Change Status: In Progress To On Hold By I:Sanjeev Giri
 
 
-
-
-
-
-
-I:Aakash Shah
-(05 Dec 2026 05:05:23 PM) :
-calling for same issue do needful asap.
-9823778024
-
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(06 Dec 2026 09:45:40 AM) :
-Change Status: In Progress To On Hold By I:Sanjeev Giri
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(06 Dec 2026 09:45:40 AM) :
-No electricity at client location and client requested to visit tomorrow morning","Previous Remark
-
-
-
-I:Susmita Thapa
-(05 Dec 2026 01:18:41 PM) :
-Case Assign to Laxman Koirala By I:Susmita Thapa
-
-
-
-
-
-
-
-
-
-
-
-I:Susmita Thapa
-(05 Dec 2026 01:18:41 PM) :
-customer has paid successfully for WiFi 6_444Mbps_12Months_Internet only please do the needful ASAP.@9823778024
-
-
-
-
-
-
-
-
-
-
-
-I:Aakash Shah
-(05 Dec 2026 05:05:23 PM) :
-calling for same issue do needful asap.
-9823778024
-
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(06 Dec 2026 09:45:40 AM) :
-Change Status: In Progress To On Hold By I:Sanjeev Giri
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(06 Dec 2026 09:45:40 AM) :
-No electricity at client location and client requested to visit tomorrow morning",20h 26m,20h 26m,Other / In Progress (On Hold),Case : Wi-Fi 6  has been updated by Sanjeev Giri,WiFi 6 Upgrade,06 Dec 2026,2.0
+I:Sanjeev Giri (06 Dec 2026 09:45:40 AM) : No electricity at client location and client requested to visit tomorrow morning",20h 26m,20h 26m,Other / In Progress (On Hold),Case : Wi-Fi 6  has been updated by Sanjeev Giri,WiFi 6 Upgrade,06 Dec 2026,3.0
 Sanjeev Giri,06 Dec 2026 9:41 AM,e9R6tm2jVXzJtWahLoJ2dw==,Sanjeev Giri,Case,Update,,Case : Wifi 6 upgrade  has been updated by Sanjeev Giri,Wifi 6 upgrade,TKT1417371,kamal bhujel,On Hold,Phone,kamal bhujel,9861997954,General / Other Issues,,04 Dec 2026 05:35:23 PM,,,KLK9861997954,04 Dec 2026 05:35:23 PM,06 Dec 2026 09:41:35 AM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"manamaiju , near miscro buspark baikunthapuri , kuldevta marga - Kathmandu Metropolitan, Kathmandu,",test@test.com,Router Upgrade  Wi-Fi 6,,,,,Sagar Khadka,Sanjeev Giri,6,L45-1,,"Previous Remark
 
 

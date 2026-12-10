@@ -1054,13 +1054,15 @@ def main():
                 except Exception as exc:
                     log(f"❌ Error during scrape for [{emp_done}]: {exc}", "ERROR")
 
-    # Combine existing records with newly scraped records safely (preserving Update Count)
+    # Combine existing records with newly scraped records safely (tracking saved timestamp per ticket to avoid Update Count inflation)
+    existing_tkt_state = {}
     if existing_records:
         records_dict = {}
         for r in existing_records:
             emp_k = str(r.get("Target Employee", r.get("Employee Name", ""))).strip().lower()
             date_k = str(r.get("Grid Date", "")).strip()
             rem_k = str(r.get("Grid Remark", "")).strip()
+            tkt_k = str(r.get("Ticket Number", "")).strip()
             key = f"{emp_k}|{date_k}|{rem_k}"
             try:
                 uc = int(float(r.get("Update Count", 1)))
@@ -1069,6 +1071,11 @@ def main():
                 uc = 1
             r["Update Count"] = uc
             records_dict[key] = r
+            if tkt_k and tkt_k.lower() != "nan" and emp_k:
+                dt_saved = parse_date_robustly(date_k)
+                prev = existing_tkt_state.get((tkt_k, emp_k))
+                if not prev or (dt_saved and (prev[0] is None or dt_saved > prev[0])):
+                    existing_tkt_state[(tkt_k, emp_k)] = (dt_saved, uc)
             
         for r in newly_scraped:
             emp_k = str(r.get("Target Employee", r.get("Employee Name", ""))).strip().lower()
@@ -1145,7 +1152,7 @@ def main():
     df['dt_lastmod'] = df['Last Modified Date'].apply(parse_date_robustly)
     df['dt_grid'] = df['Grid Date'].apply(parse_date_robustly)
 
-    # Deduplicate multiple updates on the same ticket by the same employee (keep newest update, sum Update Count)
+    # Deduplicate multiple updates on the same ticket by the same employee (keep newest update, accurate Update Count without On Hold inflation)
     if 'Update Count' not in df.columns:
         df['Update Count'] = 1
     df['Update Count'] = pd.to_numeric(df['Update Count'], errors='coerce').fillna(1).astype(int)
@@ -1154,8 +1161,25 @@ def main():
     has_tkt_mask = df['Ticket Number'].notna() & (df['Ticket Number'].astype(str).str.strip() != '') & (df['Ticket Number'].astype(str).str.strip().str.lower() != 'nan')
     df_with_tkt_raw = df[has_tkt_mask].copy()
     if not df_with_tkt_raw.empty:
-        update_sums = df_with_tkt_raw.groupby(['Ticket Number', 'Target Employee'])['Update Count'].transform('sum')
-        df_with_tkt_raw['Update Count'] = update_sums
+        final_uc_map = {}
+        for (tkt_val, emp_val), grp in df_with_tkt_raw.groupby(['Ticket Number', 'Target Employee']):
+            emp_lower = str(emp_val).strip().lower()
+            tkt_str = str(tkt_val).strip()
+            state = existing_tkt_state.get((tkt_str, emp_lower))
+            if state is not None:
+                saved_ts, saved_uc = state
+                # Only add genuinely newer updates strictly after the previously saved timestamp
+                if saved_ts is not None:
+                    newer_cnt = int(grp['_sort_ts'].apply(lambda ts: pd.notna(ts) and ts > saved_ts).sum())
+                else:
+                    newer_cnt = 0
+                final_uc_map[(tkt_val, emp_val)] = max(saved_uc + newer_cnt, len(grp))
+            else:
+                final_uc_map[(tkt_val, emp_val)] = len(grp)
+        df_with_tkt_raw['Update Count'] = [
+            final_uc_map.get((r['Ticket Number'], r['Target Employee']), 1)
+            for _, r in df_with_tkt_raw.iterrows()
+        ]
     df_with_tkt = df_with_tkt_raw.drop_duplicates(subset=['Ticket Number', 'Target Employee'], keep='first')
     df_no_tkt = df[~has_tkt_mask]
     df = pd.concat([df_with_tkt, df_no_tkt], ignore_index=True)
@@ -1585,10 +1609,28 @@ def main():
         else:
             combined_master = df_to_append
         
-        # Deduplicate cleanly: for rows with Ticket Number, deduplicate by Ticket Number + Target Employee + Report Date
+        # Deduplicate cleanly and remove ghost NaN rows that were later self-healed with real Ticket Numbers
         has_tkt_m = combined_master['Ticket Number'].notna() & (combined_master['Ticket Number'].astype(str).str.strip() != '') & (combined_master['Ticket Number'].astype(str).str.strip().str.lower() != 'nan')
         cm_with_tkt = combined_master[has_tkt_m].drop_duplicates(subset=['Ticket Number', 'Target Employee', 'Report Date'], keep='last')
         cm_no_tkt = combined_master[~has_tkt_m].drop_duplicates(subset=['Target Employee', 'Grid Date', 'Grid Remark'], keep='last')
+        if not cm_no_tkt.empty and not cm_with_tkt.empty:
+            healed_keys = set(
+                zip(
+                    cm_with_tkt['Target Employee'].astype(str).str.strip().str.lower(),
+                    cm_with_tkt['Grid Date'].astype(str).str.strip(),
+                    cm_with_tkt['Grid Remark'].astype(str).str.strip()
+                )
+            )
+            cm_no_tkt = cm_no_tkt[
+                ~cm_no_tkt.apply(
+                    lambda r: (
+                        str(r.get('Target Employee', '')).strip().lower(),
+                        str(r.get('Grid Date', '')).strip(),
+                        str(r.get('Grid Remark', '')).strip()
+                    ) in healed_keys,
+                    axis=1
+                )
+            ]
         combined_master = pd.concat([cm_with_tkt, cm_no_tkt], ignore_index=True)
         combined_master.to_csv(master_csv_path, index=False, encoding='utf-8')
         log(f"Updated master historical records database ({len(combined_master)} total records): {master_csv_path}")

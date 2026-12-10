@@ -259,7 +259,8 @@ with st.sidebar:
     st.markdown("---")
     st.subheader("Date Range Selector")
     
-    today = datetime.now().date()
+    nepal_tz_sidebar = timezone(timedelta(hours=5, minutes=45))
+    today = datetime.now(nepal_tz_sidebar).date()
     yesterday = today - timedelta(days=1)
     
     date_preset = st.radio(
@@ -442,6 +443,32 @@ def parse_valid_duration_mins(row, col_name):
     if mm: tm += int(mm.group(1))
     return tm if (dm or hm or mm) else None
 
+def get_dynamic_month_options(df_in, now_npt):
+    """Returns sorted list of unique 'Month YYYY' strings from Report Date, always including current month."""
+    months_map = {}
+    curr_m_key = now_npt.strftime("%Y-%m")
+    months_map[curr_m_key] = now_npt.strftime("%B %Y")
+    if df_in is not None and not df_in.empty and "Report Date" in df_in.columns:
+        for d in df_in["Report Date"].dropna().unique():
+            try:
+                dt = datetime.strptime(str(d).strip(), "%d %b %Y")
+                months_map[dt.strftime("%Y-%m")] = dt.strftime("%B %Y")
+            except Exception:
+                continue
+    return [months_map[k] for k in sorted(months_map.keys(), reverse=True)]
+
+def filter_df_by_date_range(df_in, start_date, end_date):
+    """Filters dataframe rows where Report Date falls inclusively between start_date and end_date."""
+    if df_in is None or df_in.empty or "Report Date" not in df_in.columns:
+        return pd.DataFrame() if df_in is None else df_in.copy()
+    def in_range(d):
+        try:
+            dt_val = datetime.strptime(str(d).strip(), "%d %b %Y").date()
+            return start_date <= dt_val <= end_date
+        except Exception:
+            return False
+    return df_in[df_in["Report Date"].apply(in_range)].copy()
+
 # Cached Data Loaders
 @st.cache_data(ttl=60, show_spinner=False)
 def get_cached_master_csv(file_path):
@@ -595,7 +622,10 @@ with main_mode_tab1:
         st.session_state["last_run_time"] = mod_time
 
     # Build View Period Options for Google Sheets dropdown
-    period_options = [f"Today ({today_date_str})"]
+    period_options = [
+        f"Today ({today_date_str})",
+        "Custom Date Range (From -> To)"
+    ]
     past_dates = []
     if df_master_all is not None and "Report Date" in df_master_all.columns:
         for d in df_master_all["Report Date"].dropna().unique():
@@ -630,7 +660,7 @@ with main_mode_tab1:
                 "Select Report View Period",
                 options=period_options,
                 index=0,
-                help="Switch between Today, Yesterday, Weekly, or Month-to-Date data without re-scraping!"
+                help="Switch between Today, Custom Date Range, Yesterday, Weekly, or Month-to-Date data without re-scraping!"
             )
         with dash_refresh_col:
             st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
@@ -638,11 +668,36 @@ with main_mode_tab1:
                 st.cache_data.clear()
                 st.session_state.clear()
                 st.rerun()
+
+        custom_range_label = selected_period
+        custom_emp_filter = "All Team"
+        if selected_period == "Custom Date Range (From -> To)":
+            cr_c1, cr_c2, cr_c3 = st.columns([2, 2, 2])
+            with cr_c1:
+                dash_from_date = st.date_input("From Date", value=today_npt_dt.date() - timedelta(days=6), key="dash_custom_from")
+            with cr_c2:
+                dash_to_date = st.date_input("To Date", value=today_npt_dt.date(), key="dash_custom_to")
+            with cr_c3:
+                avail_emps = ["All Team"]
+                if df_master_all is not None and "Target Employee" in df_master_all.columns:
+                    avail_emps += sorted([str(e).strip() for e in df_master_all["Target Employee"].dropna().unique() if str(e).strip()])
+                custom_emp_filter = st.selectbox("Filter Technician", options=avail_emps, index=0, key="dash_custom_emp")
+            if dash_from_date > dash_to_date:
+                st.warning("From Date is after To Date. Swapping range automatically.")
+                dash_from_date, dash_to_date = dash_to_date, dash_from_date
+            custom_range_label = f"{dash_from_date.strftime('%d %b %Y')} to {dash_to_date.strftime('%d %b %Y')}"
         
         try:
             df_details = None
             df_summary = None
-            if selected_period.startswith("Today"):
+            if selected_period == "Custom Date Range (From -> To)":
+                if df_master_all is not None:
+                    df_details = filter_df_by_date_range(df_master_all, dash_from_date, dash_to_date)
+                    if custom_emp_filter != "All Team" and not df_details.empty:
+                        emp_filter_col = "Target Employee" if "Target Employee" in df_details.columns else "Grid Employee Name"
+                        if emp_filter_col in df_details.columns:
+                            df_details = df_details[df_details[emp_filter_col].astype(str).str.strip() == custom_emp_filter].copy()
+            elif selected_period.startswith("Today"):
                 today_file = [f for f in existing_reports if today_npt_str in f]
                 if today_file:
                     df_details, df_summary = get_cached_excel_report(today_file[0])
@@ -678,17 +733,23 @@ with main_mode_tab1:
                 elif df_master_all is not None and "Report Date" in df_master_all.columns:
                     df_details = df_master_all[df_master_all["Report Date"].str.strip() == clean_target].copy()
 
-            if df_details is None or df_details.empty:
+            if (df_details is None or df_details.empty) and selected_period != "Custom Date Range (From -> To)":
                 if output_file and os.path.exists(output_file):
                     df_details, df_summary = get_cached_excel_report(output_file)
                 elif df_master_all is not None and not df_master_all.empty:
                     df_details = df_master_all.copy()
                 else:
                     df_details = pd.DataFrame()
+            elif df_details is None:
+                df_details = pd.DataFrame()
 
-            df_details = deduplicate_ticket_updates(df_details)
-            df_details['Task / Issue Type'] = df_details.apply(classify_work_type, axis=1)
-            df_details["Is_Solved_Val"] = df_details.apply(is_accurately_solved, axis=1)
+            if df_details.empty:
+                st.info(f"No audit records found for **{custom_range_label}**" + (f" ({custom_emp_filter})" if custom_emp_filter != "All Team" else "") + ".")
+                df_details = pd.DataFrame(columns=["Ticket Number", "Status", "Task / Issue Type", "Is_Solved_Val", "Employee Name", "Update Count"])
+            else:
+                df_details = deduplicate_ticket_updates(df_details)
+                df_details['Task / Issue Type'] = df_details.apply(classify_work_type, axis=1)
+                df_details["Is_Solved_Val"] = df_details.apply(is_accurately_solved, axis=1)
 
             col1, col2, col3, col4, col5 = st.columns(5)
             
@@ -767,14 +828,18 @@ with main_mode_tab1:
                 """, unsafe_allow_html=True)
 
             st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown(f"### Download Executive Report ({selected_period})")
+            st.markdown(f"### Download Executive Report ({custom_range_label})")
 
             emp_name_col = "Grid Employee Name" if "Grid Employee Name" in df_details.columns else "Employee Name"
             has_multiple_emps = (emp_name_col in df_details.columns and df_details[emp_name_col].dropna().nunique() > 1) or ("ALL_TEAM" in str(output_file)) or ("," in str(employee_name)) or (tot_kpi_records > 0)
 
             if has_multiple_emps:
-                period_slug = re.sub(r'[^a-zA-Z0-9]', '_', selected_period.split(' ')[0])
-                exec_file_name = f"EXECUTIVE_TEAM_AUDIT_REPORT_{period_slug}_{today_npt_str}.xlsx"
+                if selected_period == "Custom Date Range (From -> To)":
+                    period_slug = re.sub(r'[^a-zA-Z0-9]', '_', custom_range_label)
+                    exec_file_name = f"EXECUTIVE_TEAM_AUDIT_REPORT_{period_slug}.xlsx"
+                else:
+                    period_slug = re.sub(r'[^a-zA-Z0-9]', '_', selected_period.split(' ')[0])
+                    exec_file_name = f"EXECUTIVE_TEAM_AUDIT_REPORT_{period_slug}_{today_npt_str}.xlsx"
                 
                 # Always build dynamically from the current active df_details to guarantee 100% match with the screen
                 if "Employee Name" not in df_details.columns and emp_name_col in df_details.columns:
@@ -1154,26 +1219,31 @@ with main_mode_tab_scorecard:
     else:
         df_score = df_score_raw.copy()
         
-        # Period Filter for Scorecard
+        # Period Filter for Scorecard (Dynamic Months + Custom Date Range)
+        nepal_tz = timezone(timedelta(hours=5, minutes=45))
+        now_npt = datetime.now(nepal_tz)
+        sc_months = get_dynamic_month_options(df_score, now_npt)
+        sc_options = ["All-Time Master History", "Custom Date Range (From -> To)", "Last 7 Days (Weekly)"] + sc_months + ["Bhadra Month (17 Aug - 16 Sep 2026)"]
+
         sc_col1, sc_col2 = st.columns([2, 4])
         with sc_col1:
             sc_period = st.selectbox(
                 "Scorecard Time Horizon",
-                options=[
-                    "All-Time Master History",
-                    "Last 7 Days (Weekly)",
-                    "Current Month (November 2026)",
-                    "October 2026",
-                    "September 2026",
-                    "Bhadra Month (17 Aug - 16 Sep 2026)"
-                ],
-                index=0
+                options=sc_options,
+                index=0,
+                key="sc_period_select"
             )
-            
-        nepal_tz = timezone(timedelta(hours=5, minutes=45))
-        now_npt = datetime.now(nepal_tz)
-        
-        if sc_period == "Last 7 Days (Weekly)":
+        if sc_period == "Custom Date Range (From -> To)":
+            with sc_col2:
+                sc_d1, sc_d2 = st.columns(2)
+                with sc_d1:
+                    sc_from_date = st.date_input("From Date", value=now_npt.date() - timedelta(days=6), key="sc_custom_from")
+                with sc_d2:
+                    sc_to_date = st.date_input("To Date", value=now_npt.date(), key="sc_custom_to")
+            if sc_from_date > sc_to_date:
+                sc_from_date, sc_to_date = sc_to_date, sc_from_date
+            df_filtered_sc = filter_df_by_date_range(df_score, sc_from_date, sc_to_date)
+        elif sc_period == "Last 7 Days (Weekly)":
             cutoff_dt = now_npt - timedelta(days=7)
             def in_last_7(d):
                 try:
@@ -1181,12 +1251,12 @@ with main_mode_tab_scorecard:
                 except Exception:
                     return False
             df_filtered_sc = df_score[df_score['Report Date'].apply(in_last_7)].copy() if 'Report Date' in df_score.columns else df_score
-        elif "November" in sc_period:
-            df_filtered_sc = df_score[df_score['Report Date'].str.contains('Nov 2026', case=False, na=False)].copy() if 'Report Date' in df_score.columns else df_score
-        elif "October" in sc_period:
-            df_filtered_sc = df_score[df_score['Report Date'].str.contains('Oct 2026', case=False, na=False)].copy() if 'Report Date' in df_score.columns else df_score
-        elif "September" in sc_period and "Bhadra" not in sc_period:
-            df_filtered_sc = df_score[df_score['Report Date'].str.contains('Sep 2026', case=False, na=False)].copy() if 'Report Date' in df_score.columns else df_score
+        elif sc_period in sc_months:
+            try:
+                month_token = datetime.strptime(sc_period, "%B %Y").strftime("%b %Y")
+                df_filtered_sc = df_score[df_score['Report Date'].str.contains(month_token, case=False, na=False)].copy() if 'Report Date' in df_score.columns else df_score
+            except Exception:
+                df_filtered_sc = df_score.copy()
         elif "Bhadra" in sc_period:
             df_filtered_sc = df_score[df_score['Report Date'].str.contains('Aug 2026|14 Sep 2026|15 Sep 2026|16 Sep 2026', case=False, na=False)].copy() if 'Report Date' in df_score.columns else df_score
         else:
@@ -1328,11 +1398,16 @@ with main_mode_tab_sla:
         df_sla['Hours_From_Assigned'] = df_sla.apply(lambda r: parse_valid_hours_row(r, 'Resolution Time (From Assigned)'), axis=1)
         df_sla['Hours_From_Created'] = df_sla.apply(lambda r: parse_valid_hours_row(r, 'Resolution Time (From Created)'), axis=1)
 
+        nepal_tz = timezone(timedelta(hours=5, minutes=45))
+        now_npt = datetime.now(nepal_tz)
+        sla_months = get_dynamic_month_options(df_sla, now_npt)
+        sla_options = ["All-Time Master History", "Custom Date Range (From -> To)", "Last 7 Days (Weekly)"] + sla_months
+
         sla_col1, sla_col2, sla_col3 = st.columns([2, 2, 2])
         with sla_col1:
             sla_timeframe = st.selectbox(
                 "Filter Timeframe",
-                options=["All-Time Master History", "Last 7 Days (Weekly)", "Current Month (November 2026)", "Past Month (October 2026)"],
+                options=sla_options,
                 index=0,
                 key="sla_timeframe_select"
             )
@@ -1353,9 +1428,16 @@ with main_mode_tab_sla:
                 key="sla_status_select"
             )
 
-        nepal_tz = timezone(timedelta(hours=5, minutes=45))
-        now_npt = datetime.now(nepal_tz)
-        if sla_timeframe == "Last 7 Days (Weekly)":
+        if sla_timeframe == "Custom Date Range (From -> To)":
+            sla_d1, sla_d2 = st.columns(2)
+            with sla_d1:
+                sla_from_date = st.date_input("From Date", value=now_npt.date() - timedelta(days=6), key="sla_custom_from")
+            with sla_d2:
+                sla_to_date = st.date_input("To Date", value=now_npt.date(), key="sla_custom_to")
+            if sla_from_date > sla_to_date:
+                sla_from_date, sla_to_date = sla_to_date, sla_from_date
+            df_filtered_sla = filter_df_by_date_range(df_sla, sla_from_date, sla_to_date)
+        elif sla_timeframe == "Last 7 Days (Weekly)":
             cutoff_dt = now_npt - timedelta(days=7)
             def in_last_7(d):
                 try:
@@ -1363,10 +1445,12 @@ with main_mode_tab_sla:
                 except Exception:
                     return False
             df_filtered_sla = df_sla[df_sla['Report Date'].apply(in_last_7)].copy() if 'Report Date' in df_sla.columns else df_sla
-        elif "November" in sla_timeframe:
-            df_filtered_sla = df_sla[df_sla['Report Date'].str.contains('Nov 2026', case=False, na=False)].copy() if 'Report Date' in df_sla.columns else df_sla
-        elif "October" in sla_timeframe:
-            df_filtered_sla = df_sla[df_sla['Report Date'].str.contains('Oct 2026', case=False, na=False)].copy() if 'Report Date' in df_sla.columns else df_sla
+        elif sla_timeframe in sla_months:
+            try:
+                month_token = datetime.strptime(sla_timeframe, "%B %Y").strftime("%b %Y")
+                df_filtered_sla = df_sla[df_sla['Report Date'].str.contains(month_token, case=False, na=False)].copy() if 'Report Date' in df_sla.columns else df_sla
+            except Exception:
+                df_filtered_sla = df_sla.copy()
         else:
             df_filtered_sla = df_sla.copy()
 
@@ -1387,7 +1471,7 @@ with main_mode_tab_sla:
             <div class="kpi-card">
                 <div class="kpi-title">Delayed Tickets (&ge;{sla_threshold}h from Assigned)</div>
                 <div class="kpi-value" style="color: #EA4335;">{len(delayed_tickets)}</div>
-                <div class="kpi-subtext">Out of {len(df_filtered_sla)} evaluated</div>
+                <div class="kpi-subtext">Out of {total_eval} evaluated</div>
             </div>
             """, unsafe_allow_html=True)
         with s2:

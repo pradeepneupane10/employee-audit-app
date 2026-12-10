@@ -306,6 +306,26 @@ with st.sidebar:
     st.markdown("---")
     
     run_btn = st.button("Run Audit Scraper", type="primary", use_container_width=True)
+    sidebar_dl_placeholder = st.empty()
+
+    def render_sidebar_download(key_suffix="init"):
+        sb_file = st.session_state.get("sidebar_scraped_file")
+        sb_label = st.session_state.get("sidebar_scraped_label", "")
+        if sb_file and os.path.exists(sb_file):
+            with sidebar_dl_placeholder.container():
+                st.success(f"Ready: {sb_label}" if sb_label else "Scraped report ready!")
+                with open(sb_file, "rb") as _f:
+                    sb_bytes = _f.read()
+                st.download_button(
+                    label=f"Download Report ({os.path.basename(sb_file)})",
+                    data=sb_bytes,
+                    file_name=os.path.basename(sb_file),
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True,
+                    key=f"sidebar_dl_{key_suffix}_{os.path.basename(sb_file)}"
+                )
+
+    render_sidebar_download("init")
 
 # Helper function to generate Master Executive Excel Report from multiple DataFrames
 def build_executive_team_excel(master_df, team_summary_df, cat_summary_df, matrix_summary_df=None):
@@ -520,6 +540,7 @@ with main_mode_tab1:
 
         try:
             script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit_automation.py")
+            is_custom_user_scrape = (selected_emp_type == "Custom Employee Name / List...")
             cmd = [
                 sys.executable,
                 script_path,
@@ -528,6 +549,9 @@ with main_mode_tab1:
                 "--to-date", to_date_str,
                 "--non-interactive"
             ]
+            if is_custom_user_scrape:
+                cmd.append("--skip-master-history")
+                cmd.append("--force-full-scrape")
             
             env = os.environ.copy()
             env["PYTHONUNBUFFERED"] = "1"
@@ -567,35 +591,41 @@ with main_mode_tab1:
                 st.error(f"Scraper process finished with exit code {return_code}. Review the logs above.")
             else:
                 progress_bar.progress(1.0, text="Scraping completed!")
-                st.success("Audit Scraper completed successfully.")
+                st.success("Audit Scraper completed! Use the download button in the left sidebar to save the Excel report.")
                 
                 if ',' in employee_name or 'ALL TEAM' in employee_name.upper():
                     safe_emp = "ALL_TEAM"
                 else:
                     safe_emp = re.sub(r'[^a-zA-Z0-9]', '_', employee_name)
                 safe_from = re.sub(r'[^a-zA-Z0-9]', '_', from_date_str)
-                output_file = f"audit_report_{safe_emp}_{safe_from}.xlsx"
+                scraped_file = f"audit_report_{safe_emp}_{safe_from}.xlsx"
                 
-                if os.path.exists(output_file):
-                    st.session_state["last_output_file"] = output_file
-                    st.session_state["last_run_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                else:
-                    import glob
-                    matching_files = glob.glob(f"audit_report_{safe_emp}_*.xlsx")
+                if not os.path.exists(scraped_file):
+                    import glob as _glob
+                    matching_files = _glob.glob(f"audit_report_{safe_emp}_*.xlsx")
                     if matching_files:
-                        st.session_state["last_output_file"] = matching_files[0]
-                        st.session_state["last_run_time"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                        matching_files.sort(key=os.path.getmtime, reverse=True)
+                        scraped_file = matching_files[0]
+
+                if os.path.exists(scraped_file):
+                    st.session_state["sidebar_scraped_file"] = scraped_file
+                    st.session_state["sidebar_scraped_label"] = f"{employee_name} ({from_date_str} to {to_date_str})"
+                    render_sidebar_download("post")
+                    if not is_custom_user_scrape and safe_emp == "ALL_TEAM":
+                        st.session_state["last_output_file"] = scraped_file
+                        st.session_state["last_run_time"] = datetime.now(timezone(timedelta(hours=5, minutes=45))).strftime("%Y-%m-%d %H:%M:%S")
+                        st.cache_data.clear()
                 
         except Exception as e:
             st.error(f"Scraper error encountered: {e}")
             st.exception(e)
 
-    # Automatically discover master historical database and available daily reports
+    # Automatically discover master historical database and available daily team reports
     import glob
     master_csv_file = "master_audit_history.csv"
     df_master_all = get_cached_master_csv(master_csv_file)
 
-    existing_reports = glob.glob("audit_report_*.xlsx")
+    existing_reports = glob.glob("audit_report_ALL_TEAM_*.xlsx") or glob.glob("audit_report_*.xlsx")
     nepal_tz = timezone(timedelta(hours=5, minutes=45))
     today_npt_dt = datetime.now(nepal_tz)
     today_npt_str = today_npt_dt.strftime("%d_%b_%Y")

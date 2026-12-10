@@ -930,6 +930,7 @@ def main():
     parser.add_argument("--to-date", default=today_str, help=f"To Date, e.g. '05 Aug 2026' (default: {today_str})")
     parser.add_argument("--non-interactive", action="store_true", help="Run in full automated mode without prompt")
     parser.add_argument("--force-full-scrape", action="store_true", help="Force full scrape without using incremental cache")
+    parser.add_argument("--skip-master-history", action="store_true", help="Skip appending results to master_audit_history.csv (for one-off custom user downloads)")
     args = parser.parse_args()
 
     employee_name = args.employee
@@ -1599,43 +1600,46 @@ def main():
             log(f"Could not build executive report: {exec_err}", "WARNING")
 
     # --- Update Master Historical Database (master_audit_history.csv) ---
-    try:
-        master_csv_path = os.path.join(output_dir, "master_audit_history.csv")
-        df_to_append = df_export.copy()
-        df_to_append['Report Date'] = from_date
-        if os.path.exists(master_csv_path):
-            existing_master = pd.read_csv(master_csv_path)
-            combined_master = pd.concat([existing_master, df_to_append], ignore_index=True)
-        else:
-            combined_master = df_to_append
-        
-        # Deduplicate cleanly and remove ghost NaN rows that were later self-healed with real Ticket Numbers
-        has_tkt_m = combined_master['Ticket Number'].notna() & (combined_master['Ticket Number'].astype(str).str.strip() != '') & (combined_master['Ticket Number'].astype(str).str.strip().str.lower() != 'nan')
-        cm_with_tkt = combined_master[has_tkt_m].drop_duplicates(subset=['Ticket Number', 'Target Employee', 'Report Date'], keep='last')
-        cm_no_tkt = combined_master[~has_tkt_m].drop_duplicates(subset=['Target Employee', 'Grid Date', 'Grid Remark'], keep='last')
-        if not cm_no_tkt.empty and not cm_with_tkt.empty:
-            healed_keys = set(
-                zip(
-                    cm_with_tkt['Target Employee'].astype(str).str.strip().str.lower(),
-                    cm_with_tkt['Grid Date'].astype(str).str.strip(),
-                    cm_with_tkt['Grid Remark'].astype(str).str.strip()
+    if args.skip_master_history:
+        log("Skipping master_audit_history.csv update (--skip-master-history enabled for custom scrape).")
+    else:
+        try:
+            master_csv_path = os.path.join(output_dir, "master_audit_history.csv")
+            df_to_append = df_export.copy()
+            df_to_append['Report Date'] = from_date
+            if os.path.exists(master_csv_path):
+                existing_master = pd.read_csv(master_csv_path)
+                combined_master = pd.concat([existing_master, df_to_append], ignore_index=True)
+            else:
+                combined_master = df_to_append
+            
+            # Deduplicate cleanly and remove ghost NaN rows that were later self-healed with real Ticket Numbers
+            has_tkt_m = combined_master['Ticket Number'].notna() & (combined_master['Ticket Number'].astype(str).str.strip() != '') & (combined_master['Ticket Number'].astype(str).str.strip().str.lower() != 'nan')
+            cm_with_tkt = combined_master[has_tkt_m].drop_duplicates(subset=['Ticket Number', 'Target Employee', 'Report Date'], keep='last')
+            cm_no_tkt = combined_master[~has_tkt_m].drop_duplicates(subset=['Target Employee', 'Grid Date', 'Grid Remark'], keep='last')
+            if not cm_no_tkt.empty and not cm_with_tkt.empty:
+                healed_keys = set(
+                    zip(
+                        cm_with_tkt['Target Employee'].astype(str).str.strip().str.lower(),
+                        cm_with_tkt['Grid Date'].astype(str).str.strip(),
+                        cm_with_tkt['Grid Remark'].astype(str).str.strip()
+                    )
                 )
-            )
-            cm_no_tkt = cm_no_tkt[
-                ~cm_no_tkt.apply(
-                    lambda r: (
-                        str(r.get('Target Employee', '')).strip().lower(),
-                        str(r.get('Grid Date', '')).strip(),
-                        str(r.get('Grid Remark', '')).strip()
-                    ) in healed_keys,
-                    axis=1
-                )
-            ]
-        combined_master = pd.concat([cm_with_tkt, cm_no_tkt], ignore_index=True)
-        combined_master.to_csv(master_csv_path, index=False, encoding='utf-8')
-        log(f"Updated master historical records database ({len(combined_master)} total records): {master_csv_path}")
-    except Exception as hist_err:
-        log(f"Could not update master history CSV: {hist_err}", "WARNING")
+                cm_no_tkt = cm_no_tkt[
+                    ~cm_no_tkt.apply(
+                        lambda r: (
+                            str(r.get('Target Employee', '')).strip().lower(),
+                            str(r.get('Grid Date', '')).strip(),
+                            str(r.get('Grid Remark', '')).strip()
+                        ) in healed_keys,
+                        axis=1
+                    )
+                ]
+            combined_master = pd.concat([cm_with_tkt, cm_no_tkt], ignore_index=True)
+            combined_master.to_csv(master_csv_path, index=False, encoding='utf-8')
+            log(f"Updated master historical records database ({len(combined_master)} total records): {master_csv_path}")
+        except Exception as hist_err:
+            log(f"Could not update master history CSV: {hist_err}", "WARNING")
 
 if __name__ == "__main__":
     main()

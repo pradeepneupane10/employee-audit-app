@@ -57622,752 +57622,30 @@ WiFi 6 upgrade
 
 Remark",N/A,2d 5h 28m,Completed (Completed),Case : wifi6  has been updated by Sanjeev Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
 Sabin Giri,13 Dec 2026 3:17 PM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : wifi 6   has been updated by Sabin Giri,wifi 6,TKT1424332,Sandip shrestha,On Hold,Follow Up,Sandip shrestha,9841935810,General / Other Issues,,11 Dec 2026 11:50:00 AM,,,CHB9841935810,11 Dec 2026 11:50:00 AM,13 Dec 2026 03:17:00 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"Tinchuli arubari, Kathmandu, Nepal, Nepal",9841935810@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Kusum Gurung,Sabin Giri,6,L35-2,,"Previous Remark
-                                        
-		
-			
-                                            
-		
-			
-                                                
-                                                    I:Kusum Gurung                                                  
-                                                    (11 Dec 2026 11:50:00 AM) : 
-                                                    Case Assign to Laxman Koirala By I:Kusum Gurung
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Kusum Gurung                                                  
-                                                    (11 Dec 2026 11:50:00 AM) : 
-                                                    wifi 6 ||paid || alt no 9818110347/9818110348
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Sabin Giri                                                  
-                                                    (13 Dec 2026 03:17:00 PM) : 
-                                                    Change Status: In Progress To On Hold By I:Sabin Giri
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Sabin Giri                                                  
-                                                    (13 Dec 2026 03:17:00 PM) : 
-                                                    9818110347 requested to visit tomorrow 
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                            
-		
-	
-                                    
-                                
-                                
-                                    
-                                        
-                                            
-                                        
-                                    
-                                
-                                
-                            
 
 
-    /* Apply the element you want to drag/resize */ .drsElement {
-        position: absolute;
-        border: 1px solid #333;
-    }
+I:Kusum Gurung (11 Dec 2026 11:50:00 AM) : Case Assign to Laxman Koirala By I:Kusum Gurung
 
-    .drsMoveHandle {
-        height: 20px;
-        background-color: #CCC;
-        border-bottom: 1px solid #666;
-        cursor: move;
-        padding: 5px 20px;
-    }
 
-    .dragresize {
-        position: absolute;
-        width: 5px;
-        height: 5px;
-        font-size: 1px;
-        background: #EEE;
-        border: 1px solid #333;
-    }
+I:Kusum Gurung (11 Dec 2026 11:50:00 AM) : wifi 6 ||paid || alt no 9818110347/9818110348
 
-    .dragresize-tl {
-        top: -8px;
-        left: -8px;
-        cursor: nw-resize;
-    }
 
-    .dragresize-tr {
-        top: -8px;
-        right: -8px;
-        cursor: ne-resize;
-    }
+I:Sabin Giri (13 Dec 2026 03:17:00 PM) : Change Status: In Progress To On Hold By I:Sabin Giri
 
-    .dragresize-bl {
-        bottom: -8px;
-        left: -8px;
-        cursor: sw-resize;
-    }
 
-    .dragresize-br {
-        bottom: -8px;
-        right: -8px;
-        cursor: se-resize;
-    }
+I:Sabin Giri (13 Dec 2026 03:17:00 PM) : 9818110347 requested to visit tomorrow","Previous Remark
 
 
-    //<![CDATA[
+I:Kusum Gurung (11 Dec 2026 11:50:00 AM) : Case Assign to Laxman Koirala By I:Kusum Gurung
 
-    // Using DragResize is simple!
-    // You first declare a new DragResize() object, passing its own name and an object
-    // whose keys constitute optional parameters/settings:
 
-    var dragresize = new DragResize('dragresize',
-        { minWidth: 50, minHeight: 50, minLeft: 20, minTop: 20, maxLeft: 600, maxTop: 600 });
+I:Kusum Gurung (11 Dec 2026 11:50:00 AM) : wifi 6 ||paid || alt no 9818110347/9818110348
 
-    // Optional settings/properties of the DragResize object are:
-    //  enabled: Toggle whether the object is active.
-    //  handles[]: An array of drag handles to use (see the .JS file).
-    //  minWidth, minHeight: Minimum size to which elements are resized (in pixels).
-    //  minLeft, maxLeft, minTop, maxTop: Bounding box (in pixels).
 
-    // Next, you must define two functions, isElement and isHandle. These are passed
-    // a given DOM element, and must ""return true"" if the element in question is a
-    // draggable element or draggable handle. Here, I'm checking for the CSS classname
-    // of the elements, but you have have any combination of conditions you like:
+I:Sabin Giri (13 Dec 2026 03:17:00 PM) : Change Status: In Progress To On Hold By I:Sabin Giri
 
-    dragresize.isElement = function (elm) {
-        if (elm.className && elm.className.indexOf('drsElement') > -1) return true;
-    };
-    dragresize.isHandle = function (elm) {
-        if (elm.className && elm.className.indexOf('drsMoveHandle') > -1) return true;
-    };
 
-    // You can define optional functions that are called as elements are dragged/resized.
-    // Some are passed true if the source event was a resize, or false if it's a drag.
-    // The focus/blur events are called as handles are added/removed from an object,
-    // and the others are called as users drag, move and release the object's handles.
-    // You might use these to examine the properties of the DragResize object to sync
-    // other page elements, etc.
-
-    dragresize.ondragfocus = function () { };
-    dragresize.ondragstart = function (isResize) { };
-    dragresize.ondragmove = function (isResize) { };
-    dragresize.ondragend = function (isResize) { };
-    dragresize.ondragblur = function () { };
-
-    // Finally, you must apply() your DragResize object to a DOM node; all children of this
-    // node will then be made draggable. Here, I'm applying to the entire document.
-    dragresize.apply(document);
-
-    //]]>
-
-
-
-
-    jQuery.cookie = function (name, value, options) {
-        if (typeof value != 'undefined') { // name and value given, set cookie
-            options = options || {};
-            if (value === null) {
-                value = '';
-                options.expires = -1;
-            }
-            var expires = '';
-            if (options.expires && (typeof options.expires == 'number' || options.expires.toUTCString)) {
-                var date;
-                if (typeof options.expires == 'number') {
-                    date = new Date();
-                    date.setTime(date.getTime() + (options.expires * 24 * 60 * 60 * 1000));
-                } else {
-                    date = options.expires;
-                }
-                expires = '; expires=' + date.toUTCString(); // use expires attribute, max-age is not supported by IE
-            }
-            // CAUTION: Needed to parenthesize options.path and options.domain
-            // in the following expressions, otherwise they evaluate to undefined
-            // in the packed version for some reason...
-            var path = options.path ? '; path=' + (options.path) : '';
-            var domain = options.domain ? '; domain=' + (options.domain) : '';
-            var secure = options.secure ? '; secure' : '';
-            document.cookie = [name, '=', encodeURIComponent(value), expires, path, domain, secure].join('');
-        } else { // only name given, get cookie
-            var cookieValue = null;
-            if (document.cookie && document.cookie != '') {
-                var cookies = document.cookie.split(';');
-                for (var i = 0; i < cookies.length; i++) {
-                    var cookie = jQuery.trim(cookies[i]);
-                    // Does this cookie string begin with the name we want?
-                    if (cookie.substring(0, name.length + 1) == (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
-        }
-    };
-
-    try {
-
-        $(document).ready(function () {
-            if ($("".alter_col"").val() != null) {
-                $(""#tagshow"").show();
-                $(""#taghide"").hide();
-            }
-            else {
-                $(""#tagshow"").hide();
-                $(""#taghide"").show();
-            }
-
-            //$('span[rel=tooltip]').mouseover(function(e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function(e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function() { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
-
-            try {
-                $(""img[title],input[title],a[title],span[title]"").poshytip({
-                    className: ""tip-darkgray"",
-                    bgImageFrameSize: 9
-                });
-                $(""area"").poshytip({
-                    className: ""tip-darkgray"",
-                    bgImageFrameSize: 9
-                });
-            } catch (err) {
-                WriteErrorlog(""Error in master page ready :"" + err);
-            }
-            var isAbsoluteURI = new RegExp('^(?:[a-z]+:)?//', 'i');
-            try {
-                $.ajaxSetup({
-                    beforeSend: function (xhr) {
-                        if (!isAbsoluteURI.test(this.url)) {
-                            //only add header to relative URLs
-                            xhr.setRequestHeader(
-                                'x-RequestVerificationToken',
-                                $('input[name=""__RequestVerificationToken""]').val()
-                            );
-                        }
-                    }
-                });
-            }
-            catch (er) {
-            }
-        });
-
-        Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(BeginRequestHandlerMstr);
-        Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(EndRequestHandlerMstr);
-        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandlerMstrErr);
-        function BeginRequestHandlerMstr(sender, args) {
-            var elem = args.get_postBackElement();
-            fadeIt(0);
-            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
-        }
-        function EndRequestHandlerMstrErr(sender, args) {
-            fadeIt(1);
-            if (args.get_error() != null) {
-                //alert(args.get_error().message);
-                var errorMessage;
-                if (args.get_response().get_statusCode() == '200') {
-                    errorMessage = ""Something went wrong, Please try again. ("" + args.get_error().message + "")"";
-                    WriteErrorlog(errorMessage);
-                }
-                else {
-                    // Error occurred somewhere other than the server page.
-                    errorMessage = 'Request not completed. Please check your connection and try again.(' + args.get_error().message + ')';
-                }
-                args.set_errorHandled(true);
-                alert(errorMessage);
-            }
-            ShowNepaliCal();
-            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
-        }
-        function EndRequestHandlerMstr(sender, args) {
-            try {
-
-                fadeIt(1);
-                $(document).ready(function () {
-                    //$('span[title]').mouseover(function (e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function (e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function () { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
-
-                    $(""img[title],input[title],a[title],span[title]"").poshytip({
-                        className: ""tip-darkgray"",
-                        bgImageFrameSize: 9
-                    });
-                    $(""area"").poshytip({
-                        className: ""tip-darkgray"",
-                        bgImageFrameSize: 9
-                    });
-                    if ($("".alter_col"").val() != null) {
-                        $(""#tagshow"").show();
-                        $(""#taghide"").hide();
-                    }
-                    else {
-                        $(""#tagshow"").hide();
-                        $(""#taghide"").show();
-                    }
-
-                });
-            } catch (err) {
-                WriteErrorlog(""Error in Endrequest handler master page :"" + err);
-                alert(err);
-            }
-            //ActivateAlertDiv('hidden', 'AlertDiv', '');
-        }
-        function fadeIt(f) {
-            if (f == 0) {
-                $(""#dvOnProcess"").show();
-            }
-            else {
-                $(""#dvOnProcess"").hide();
-            }
-        }
-    }
-    catch (err) {
-        WriteErrorlog(""Error in requset handler in master :"" + err);
-    }
-
-    (function () {
-
-        var original = document.title;
-        var timeout;
-
-        window.coders = function (newMsg, howManyTimes) {
-            function step() {
-                document.title = (document.title == original) ? newMsg : original;
-
-                if (--howManyTimes > 0) {
-                    timeout = setTimeout(step, 1000);
-                };
-            };
-
-            howManyTimes = parseInt(howManyTimes);
-
-            if (isNaN(howManyTimes)) {
-                howManyTimes = 5;
-            };
-
-            cancelcoders(timeout);
-            step();
-        };
-
-        window.cancelcoders = function () {
-            clearTimeout(timeout);
-            document.title = original;
-        };
-
-    }());","Previous Remark
-                                        
-		
-			
-                                            
-		
-			
-                                                
-                                                    I:Kusum Gurung                                                  
-                                                    (11 Dec 2026 11:50:00 AM) : 
-                                                    Case Assign to Laxman Koirala By I:Kusum Gurung
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Kusum Gurung                                                  
-                                                    (11 Dec 2026 11:50:00 AM) : 
-                                                    wifi 6 ||paid || alt no 9818110347/9818110348
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Sabin Giri                                                  
-                                                    (13 Dec 2026 03:17:00 PM) : 
-                                                    Change Status: In Progress To On Hold By I:Sabin Giri
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                                
-                                                    I:Sabin Giri                                                  
-                                                    (13 Dec 2026 03:17:00 PM) : 
-                                                    9818110347 requested to visit tomorrow 
-                                                    
-                                                    
-                                                        
-				
-					
-                                                            
-				
-			
-                                                    
-                                                
-                                            
-		
-			
-                                            
-		
-	
-                                    
-                                
-                                
-                                    
-                                        
-                                            
-                                        
-                                    
-                                
-                                
-                            
-
-
-    /* Apply the element you want to drag/resize */ .drsElement {
-        position: absolute;
-        border: 1px solid #333;
-    }
-
-    .drsMoveHandle {
-        height: 20px;
-        background-color: #CCC;
-        border-bottom: 1px solid #666;
-        cursor: move;
-        padding: 5px 20px;
-    }
-
-    .dragresize {
-        position: absolute;
-        width: 5px;
-        height: 5px;
-        font-size: 1px;
-        background: #EEE;
-        border: 1px solid #333;
-    }
-
-    .dragresize-tl {
-        top: -8px;
-        left: -8px;
-        cursor: nw-resize;
-    }
-
-    .dragresize-tr {
-        top: -8px;
-        right: -8px;
-        cursor: ne-resize;
-    }
-
-    .dragresize-bl {
-        bottom: -8px;
-        left: -8px;
-        cursor: sw-resize;
-    }
-
-    .dragresize-br {
-        bottom: -8px;
-        right: -8px;
-        cursor: se-resize;
-    }
-
-
-    //<![CDATA[
-
-    // Using DragResize is simple!
-    // You first declare a new DragResize() object, passing its own name and an object
-    // whose keys constitute optional parameters/settings:
-
-    var dragresize = new DragResize('dragresize',
-        { minWidth: 50, minHeight: 50, minLeft: 20, minTop: 20, maxLeft: 600, maxTop: 600 });
-
-    // Optional settings/properties of the DragResize object are:
-    //  enabled: Toggle whether the object is active.
-    //  handles[]: An array of drag handles to use (see the .JS file).
-    //  minWidth, minHeight: Minimum size to which elements are resized (in pixels).
-    //  minLeft, maxLeft, minTop, maxTop: Bounding box (in pixels).
-
-    // Next, you must define two functions, isElement and isHandle. These are passed
-    // a given DOM element, and must ""return true"" if the element in question is a
-    // draggable element or draggable handle. Here, I'm checking for the CSS classname
-    // of the elements, but you have have any combination of conditions you like:
-
-    dragresize.isElement = function (elm) {
-        if (elm.className && elm.className.indexOf('drsElement') > -1) return true;
-    };
-    dragresize.isHandle = function (elm) {
-        if (elm.className && elm.className.indexOf('drsMoveHandle') > -1) return true;
-    };
-
-    // You can define optional functions that are called as elements are dragged/resized.
-    // Some are passed true if the source event was a resize, or false if it's a drag.
-    // The focus/blur events are called as handles are added/removed from an object,
-    // and the others are called as users drag, move and release the object's handles.
-    // You might use these to examine the properties of the DragResize object to sync
-    // other page elements, etc.
-
-    dragresize.ondragfocus = function () { };
-    dragresize.ondragstart = function (isResize) { };
-    dragresize.ondragmove = function (isResize) { };
-    dragresize.ondragend = function (isResize) { };
-    dragresize.ondragblur = function () { };
-
-    // Finally, you must apply() your DragResize object to a DOM node; all children of this
-    // node will then be made draggable. Here, I'm applying to the entire document.
-    dragresize.apply(document);
-
-    //]]>
-
-
-
-
-    jQuery.cookie = function (name, value, options) {
-        if (typeof value != 'undefined') { // name and value given, set cookie
-            options = options || {};
-            if (value === null) {
-                value = '';
-                options.expires = -1;
-            }
-            var expires = '';
-            if (options.expires && (typeof options.expires == 'number' || options.expires.toUTCString)) {
-                var date;
-                if (typeof options.expires == 'number') {
-                    date = new Date();
-                    date.setTime(date.getTime() + (options.expires * 24 * 60 * 60 * 1000));
-                } else {
-                    date = options.expires;
-                }
-                expires = '; expires=' + date.toUTCString(); // use expires attribute, max-age is not supported by IE
-            }
-            // CAUTION: Needed to parenthesize options.path and options.domain
-            // in the following expressions, otherwise they evaluate to undefined
-            // in the packed version for some reason...
-            var path = options.path ? '; path=' + (options.path) : '';
-            var domain = options.domain ? '; domain=' + (options.domain) : '';
-            var secure = options.secure ? '; secure' : '';
-            document.cookie = [name, '=', encodeURIComponent(value), expires, path, domain, secure].join('');
-        } else { // only name given, get cookie
-            var cookieValue = null;
-            if (document.cookie && document.cookie != '') {
-                var cookies = document.cookie.split(';');
-                for (var i = 0; i < cookies.length; i++) {
-                    var cookie = jQuery.trim(cookies[i]);
-                    // Does this cookie string begin with the name we want?
-                    if (cookie.substring(0, name.length + 1) == (name + '=')) {
-                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-                        break;
-                    }
-                }
-            }
-            return cookieValue;
-        }
-    };
-
-    try {
-
-        $(document).ready(function () {
-            if ($("".alter_col"").val() != null) {
-                $(""#tagshow"").show();
-                $(""#taghide"").hide();
-            }
-            else {
-                $(""#tagshow"").hide();
-                $(""#taghide"").show();
-            }
-
-            //$('span[rel=tooltip]').mouseover(function(e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function(e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function() { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
-
-            try {
-                $(""img[title],input[title],a[title],span[title]"").poshytip({
-                    className: ""tip-darkgray"",
-                    bgImageFrameSize: 9
-                });
-                $(""area"").poshytip({
-                    className: ""tip-darkgray"",
-                    bgImageFrameSize: 9
-                });
-            } catch (err) {
-                WriteErrorlog(""Error in master page ready :"" + err);
-            }
-            var isAbsoluteURI = new RegExp('^(?:[a-z]+:)?//', 'i');
-            try {
-                $.ajaxSetup({
-                    beforeSend: function (xhr) {
-                        if (!isAbsoluteURI.test(this.url)) {
-                            //only add header to relative URLs
-                            xhr.setRequestHeader(
-                                'x-RequestVerificationToken',
-                                $('input[name=""__RequestVerificationToken""]').val()
-                            );
-                        }
-                    }
-                });
-            }
-            catch (er) {
-            }
-        });
-
-        Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(BeginRequestHandlerMstr);
-        Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(EndRequestHandlerMstr);
-        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(EndRequestHandlerMstrErr);
-        function BeginRequestHandlerMstr(sender, args) {
-            var elem = args.get_postBackElement();
-            fadeIt(0);
-            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
-        }
-        function EndRequestHandlerMstrErr(sender, args) {
-            fadeIt(1);
-            if (args.get_error() != null) {
-                //alert(args.get_error().message);
-                var errorMessage;
-                if (args.get_response().get_statusCode() == '200') {
-                    errorMessage = ""Something went wrong, Please try again. ("" + args.get_error().message + "")"";
-                    WriteErrorlog(errorMessage);
-                }
-                else {
-                    // Error occurred somewhere other than the server page.
-                    errorMessage = 'Request not completed. Please check your connection and try again.(' + args.get_error().message + ')';
-                }
-                args.set_errorHandled(true);
-                alert(errorMessage);
-            }
-            ShowNepaliCal();
-            //ActivateAlertDiv('visible', 'AlertDiv', elem.value + ' processing...');
-        }
-        function EndRequestHandlerMstr(sender, args) {
-            try {
-
-                fadeIt(1);
-                $(document).ready(function () {
-                    //$('span[title]').mouseover(function (e) { var tip = $(this).attr('title'); $(this).attr('title', ''); $(this).append('<div id=""tooltip""><div class=""tipHeader""></div><div class=""tipBody"">' + tip + '</div><div class=""tipFooter""></div></div>'); $('#tooltip').fadeIn('1000'); $('#tooltip').fadeTo('1000', 0.9) }).mousemove(function (e) { $('#tooltip').css('top', e.pageY + 10); $('#tooltip').css('left', e.pageX + 20) }).mouseout(function () { $(this).attr('title', $('.tipBody').html()); $(this).children('div#tooltip').remove() })
-
-                    $(""img[title],input[title],a[title],span[title]"").poshytip({
-                        className: ""tip-darkgray"",
-                        bgImageFrameSize: 9
-                    });
-                    $(""area"").poshytip({
-                        className: ""tip-darkgray"",
-                        bgImageFrameSize: 9
-                    });
-                    if ($("".alter_col"").val() != null) {
-                        $(""#tagshow"").show();
-                        $(""#taghide"").hide();
-                    }
-                    else {
-                        $(""#tagshow"").hide();
-                        $(""#taghide"").show();
-                    }
-
-                });
-            } catch (err) {
-                WriteErrorlog(""Error in Endrequest handler master page :"" + err);
-                alert(err);
-            }
-            //ActivateAlertDiv('hidden', 'AlertDiv', '');
-        }
-        function fadeIt(f) {
-            if (f == 0) {
-                $(""#dvOnProcess"").show();
-            }
-            else {
-                $(""#dvOnProcess"").hide();
-            }
-        }
-    }
-    catch (err) {
-        WriteErrorlog(""Error in requset handler in master :"" + err);
-    }
-
-    (function () {
-
-        var original = document.title;
-        var timeout;
-
-        window.coders = function (newMsg, howManyTimes) {
-            function step() {
-                document.title = (document.title == original) ? newMsg : original;
-
-                if (--howManyTimes > 0) {
-                    timeout = setTimeout(step, 1000);
-                };
-            };
-
-            howManyTimes = parseInt(howManyTimes);
-
-            if (isNaN(howManyTimes)) {
-                howManyTimes = 5;
-            };
-
-            cancelcoders(timeout);
-            step();
-        };
-
-        window.cancelcoders = function () {
-            clearTimeout(timeout);
-            document.title = original;
-        };
-
-    }());",2d 3h 27m,2d 3h 27m,Other / In Progress (On Hold),Case : wifi 6   has been updated by Sabin Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
+I:Sabin Giri (13 Dec 2026 03:17:00 PM) : 9818110347 requested to visit tomorrow",2d 3h 27m,2d 3h 27m,Other / In Progress (On Hold),Case : wifi 6   has been updated by Sabin Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
 Sunil Chaudhary,13 Dec 2026 3:16 PM,Zg1bIUI+iSmQ1fi360NaxA==,Sunil Chaudhary,Case,Update,,Case : wifi5  has been updated by Sunil Chaudhary,wifi5,TKT1423983,Sagar Poudel,On Hold,Phone,Sagar Poudel,9867811299,General / Other Issues,,10 Dec 2026 10:21:30 PM,,,9867811299,10 Dec 2026 10:21:30 PM,13 Dec 2026 03:16:18 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"Near National Museum of Nepal, Museum Marg, Kathmandu 44600, Bagmati, Central, Nepal",sagarpoudyal52@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Ishlok Shahi,Sunil Chaudhary,6,CDB114,,"Previous Remark
 
 
@@ -58910,158 +58188,40 @@ Remark",N/A,1d 20h 11m,Completed (Completed),Case : wifi 6  has been updated by 
 Shashikant Chaudhary,13 Dec 2026 1:25 PM,w7A8I7MXNVw6IhJoudC/TknnOVKMobUO,Shashikant Chaudhary,Case,Update,,Case : upgrade router   has been updated by Shashikant Chaudhary,upgrade router,TKT1423474,Dawa Tamang,On Hold,None,Dawa Tamang,9867678302,General / Other Issues,,10 Dec 2026 01:27:45 PM,,,9867678302,10 Dec 2026 01:27:45 PM,13 Dec 2026 01:25:12 PM,Active,27.672276,General / Other Issues,Layer 1-User,Laxman Koirala,Medium,,"Global Pathshala (Senior Block) Madhyapur Thimi 44600, Bagmati, Central, Nepal",rocky12ama1983@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Rejina Shrestha,Shashikant Chaudhary,6,L49-7,85.369779,"Previous Remark
 
 
+I:Rejina Shrestha (10 Dec 2026 01:27:45 PM) : Case Assign to Laxman Koirala By I:Rejina Shrestha
 
-I:Rejina Shrestha
-(10 Dec 2026 01:27:45 PM) :
-Case Assign to Laxman Koirala By I:Rejina Shrestha
 
+I:Rejina Shrestha (10 Dec 2026 01:27:45 PM) : wifi 6 upgrade call on 9867678302
 
 
+I:Rajesh Maharjan (12 Dec 2026 10:31:19 AM) : Change Status: In Progress To On Hold By I:Rajesh Maharjan
 
 
+I:Rajesh Maharjan (12 Dec 2026 10:31:19 AM) : Client didn't receive the call @9867678302
 
 
+I:Rajesh Maharjan (12 Dec 2026 12:28:51 PM) : Requested to visit tomorrow @9867678302
 
 
+I:Shashikant Chaudhary (13 Dec 2026 01:25:12 PM) : Call not reachable Contact no 9867678302","Previous Remark
 
 
-I:Rejina Shrestha
-(10 Dec 2026 01:27:45 PM) :
-wifi 6 upgrade call on 9867678302
+I:Rejina Shrestha (10 Dec 2026 01:27:45 PM) : Case Assign to Laxman Koirala By I:Rejina Shrestha
 
 
+I:Rejina Shrestha (10 Dec 2026 01:27:45 PM) : wifi 6 upgrade call on 9867678302
 
 
+I:Rajesh Maharjan (12 Dec 2026 10:31:19 AM) : Change Status: In Progress To On Hold By I:Rajesh Maharjan
 
 
+I:Rajesh Maharjan (12 Dec 2026 10:31:19 AM) : Client didn't receive the call @9867678302
 
 
+I:Rajesh Maharjan (12 Dec 2026 12:28:51 PM) : Requested to visit tomorrow @9867678302
 
 
-
-I:Rajesh Maharjan
-(12 Dec 2026 10:31:19 AM) :
-Change Status: In Progress To On Hold By I:Rajesh Maharjan
-
-
-
-
-
-
-
-
-
-
-
-I:Rajesh Maharjan
-(12 Dec 2026 10:31:19 AM) :
-Client didn't receive the call @9867678302
-
-
-
-
-
-
-
-
-
-
-
-I:Rajesh Maharjan
-(12 Dec 2026 12:28:51 PM) :
-Requested to visit tomorrow @9867678302
-
-
-
-
-
-
-
-
-
-
-
-I:Shashikant Chaudhary
-(13 Dec 2026 01:25:12 PM) :
-Call not reachable
-Contact no 9867678302","Previous Remark
-
-
-
-I:Rejina Shrestha
-(10 Dec 2026 01:27:45 PM) :
-Case Assign to Laxman Koirala By I:Rejina Shrestha
-
-
-
-
-
-
-
-
-
-
-
-I:Rejina Shrestha
-(10 Dec 2026 01:27:45 PM) :
-wifi 6 upgrade call on 9867678302
-
-
-
-
-
-
-
-
-
-
-
-I:Rajesh Maharjan
-(12 Dec 2026 10:31:19 AM) :
-Change Status: In Progress To On Hold By I:Rajesh Maharjan
-
-
-
-
-
-
-
-
-
-
-
-I:Rajesh Maharjan
-(12 Dec 2026 10:31:19 AM) :
-Client didn't receive the call @9867678302
-
-
-
-
-
-
-
-
-
-
-
-I:Rajesh Maharjan
-(12 Dec 2026 12:28:51 PM) :
-Requested to visit tomorrow @9867678302
-
-
-
-
-
-
-
-
-
-
-
-I:Shashikant Chaudhary
-(13 Dec 2026 01:25:12 PM) :
-Call not reachable
-Contact no 9867678302",2d 23h 57m,2d 23h 57m,Other / In Progress (On Hold),Case : upgrade router   has been updated by Shashikant Chaudhary,WiFi 6 Upgrade,13 Dec 2026,2.0
+I:Shashikant Chaudhary (13 Dec 2026 01:25:12 PM) : Call not reachable Contact no 9867678302",2d 23h 57m,2d 23h 57m,Other / In Progress (On Hold),Case : upgrade router   has been updated by Shashikant Chaudhary,WiFi 6 Upgrade,13 Dec 2026,2.0
 Ajit Shrestha,13 Dec 2026 1:16 PM,KK1e4rFHODw22QGqrKXwiw==,Ajit Shrestha,Case,Update,,Case : mesh connection  has been updated by Ajit Shrestha,mesh connection,TKT1423350,Sandeep Jhumjhumwala,Closed,Phone,Sandeep Jhumjhumwala,9861834931,Mesh Connectivity,,10 Dec 2026 11:54:53 AM,,,CHB9861834931,10 Dec 2026 11:54:53 AM,13 Dec 2026 01:16:36 PM,Active,0.0,Mesh Connectivity,Layer 1-,Laxman Koirala,High,,"27.706732664838608, 85.30828323961153 GPS Coordinates Nearest: CDB174 (17m Road) Map: CG New Road, K",9861834931@gamil.com,Mesh Installation Request,,04:06 hour,,,Monika Chaudhary,Ajit Shrestha,6,CDB173A,0.0,"Ajit Shrestha
 (13 Dec 2026 01:16:18 PM) :
 Mesh has been installed. ALCLED1CE3DA","Ajit Shrestha
@@ -59204,15 +58364,6 @@ Remark","Sanjeev Giri (13 Dec 2026 12:42:24 PM) : TKT1425356 9851236760 Antarikc
 
 
 Remark",N/A,1d 1h 54m,Completed (Completed),Case : Wifi 6 upgrade   has been updated by Sanjeev Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
-Sabin Giri,13 Dec 2026 12:26 PM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : router upgrade wifi 6  has been updated by Sabin Giri,router upgrade wifi 6,TKT1426251,Manoj Humagain,Completed,Phone,Manoj Humagain,9808993276,General / Other Issues,,13 Dec 2026 12:26:59 PM,,,BKT9802348268,13 Dec 2026 09:43:20 AM,13 Dec 2026 12:26:59 PM,Active,,General / Other Issues,Layer 1-User,L1  Support,High,,"Aksharaa School - General education school M9X9+5C5 Kageshwori Manohara 44600, Bagmati, Nepal, Nepal",9802348268@gmail.com,Router Upgrade  Wi-Fi 6,,00:00 hour,,,Bipana Neupane,Sabin Giri,4,"3,8",,"Sabin Giri (13 Dec 2026 12:26:59 PM) : TKT1426251 BKT9802348268 Manoj Humagain S/N: ALCLFE432389(new) S/N: ALCLB2B238EA(old) Wifi 6 upgrade
-
-
-
-Remark","Sabin Giri (13 Dec 2026 12:26:59 PM) : TKT1426251 BKT9802348268 Manoj Humagain S/N: ALCLFE432389(new) S/N: ALCLB2B238EA(old) Wifi 6 upgrade
-
-
-
-Remark",N/A,2h 43m,Completed (Completed),Case : router upgrade wifi 6  has been updated by Sabin Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
 Sunil Chaudhary,13 Dec 2026 12:26 PM,Zg1bIUI+iSmQ1fi360NaxA==,Sunil Chaudhary,Case,Update,,Case : Wi-Fi 6  has been updated by Sunil Chaudhary,Wi-Fi 6,TKT1421277,Sanjay maharjan,On Hold,Phone,Sanjay maharjan,9702700027,General / Other Issues,,08 Dec 2026 02:15:53 PM,,,9702700027,08 Dec 2026 02:15:53 PM,13 Dec 2026 12:26:29 PM,Active,,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"soaltee pachadi, Bagmati, Central, Nepal",,Router Upgrade  Wi-Fi 6,,,,,Susmita Thapa,Sunil Chaudhary,4,"1,7",,"Previous Remark
 
 
@@ -59460,6 +58611,15 @@ Customer is out of valley, customer requested to visit on sunday. Called @984115
 I:Sunil Chaudhary
 (13 Dec 2026 12:26:29 PM) :
 Customer is not at home and advised to visit tomorrow morning 9841155310",4d 22h 10m,4d 22h 10m,Other / In Progress (On Hold),Case : Wi-Fi 6  has been updated by Sunil Chaudhary,WiFi 6 Upgrade,13 Dec 2026,1.0
+Sabin Giri,13 Dec 2026 12:26 PM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : router upgrade wifi 6  has been updated by Sabin Giri,router upgrade wifi 6,TKT1426251,Manoj Humagain,Completed,Phone,Manoj Humagain,9808993276,General / Other Issues,,13 Dec 2026 12:26:59 PM,,,BKT9802348268,13 Dec 2026 09:43:20 AM,13 Dec 2026 12:26:59 PM,Active,,General / Other Issues,Layer 1-User,L1  Support,High,,"Aksharaa School - General education school M9X9+5C5 Kageshwori Manohara 44600, Bagmati, Nepal, Nepal",9802348268@gmail.com,Router Upgrade  Wi-Fi 6,,00:00 hour,,,Bipana Neupane,Sabin Giri,4,"3,8",,"Sabin Giri (13 Dec 2026 12:26:59 PM) : TKT1426251 BKT9802348268 Manoj Humagain S/N: ALCLFE432389(new) S/N: ALCLB2B238EA(old) Wifi 6 upgrade
+
+
+
+Remark","Sabin Giri (13 Dec 2026 12:26:59 PM) : TKT1426251 BKT9802348268 Manoj Humagain S/N: ALCLFE432389(new) S/N: ALCLB2B238EA(old) Wifi 6 upgrade
+
+
+
+Remark",N/A,2h 43m,Completed (Completed),Case : router upgrade wifi 6  has been updated by Sabin Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
 Shashikant Chaudhary,13 Dec 2026 12:17 PM,w7A8I7MXNVw6IhJoudC/TknnOVKMobUO,Shashikant Chaudhary,Case,Update,,Case : iptv adaptor issue  has been updated by Shashikant Chaudhary,iptv adaptor issue,TKT1424108,iswar shrestha,Completed,Phone,iswar shrestha,9851112390,Hardware Damage / Malfunction,,13 Dec 2026 12:17:55 PM,,,9851112390,11 Dec 2026 09:33:14 AM,13 Dec 2026 12:17:55 PM,Active,27.690033,Hardware Damage / Malfunction,Layer 1-User,L1  Support,Medium,,"babarmahal, Bagmati, Central, Nepal",,IPTV STB Adaptor damage Issue,,20:00 hour,,,Sujal Subedi,Shashikant Chaudhary,4,"4,12",85.324625,"Shashikant Chaudhary
 (13 Dec 2026 12:17:55 PM) :
 Stb has been changed
@@ -59545,104 +58705,28 @@ Remark",N/A,1d 26m,Completed (Completed),Case : Router upgrade wifi 6   has been
 Sanjeev Giri,13 Dec 2026 11:43 AM,e9R6tm2jVXzJtWahLoJ2dw==,Sanjeev Giri,Case,Update,,Case : For upgradation to wifi6   has been updated by Sanjeev Giri,For upgradation to wifi6,TKT1425816,Hari Pokharel,On Hold,Phone,Hari Pokharel,9851196391,General / Other Issues,,12 Dec 2026 04:18:46 PM,,,9849033448,12 Dec 2026 04:18:46 PM,13 Dec 2026 11:43:33 AM,Active,27.74536,General / Other Issues,Layer 1-User,Laxman Koirala,High,,"Near Mount Glory Int'l School,Shree tole, Tokha, Bagmati, Central, Nepal",sambhavpokharel@gmail.com,Router Upgrade  Wi-Fi 6,,,,,Pradeep Yadav,Sanjeev Giri,6,L13-3,85.33171,"Previous Remark
 
 
+I:Pradeep Yadav (12 Dec 2026 04:18:46 PM) : Case Assign to Laxman Koirala By I:Pradeep Yadav
 
-I:Pradeep Yadav
-(12 Dec 2026 04:18:46 PM) :
-Case Assign to Laxman Koirala By I:Pradeep Yadav
 
+I:Pradeep Yadav (12 Dec 2026 04:18:46 PM) : Payment received, Kindly proceed for wifi 6 calling no 9849033448
 
 
+I:Sanjeev Giri (13 Dec 2026 11:43:33 AM) : Change Status: In Progress To On Hold By I:Sanjeev Giri
 
 
+I:Sanjeev Giri (13 Dec 2026 11:43:33 AM) : User said no one at home today so visit tomorrow","Previous Remark
 
 
+I:Pradeep Yadav (12 Dec 2026 04:18:46 PM) : Case Assign to Laxman Koirala By I:Pradeep Yadav
 
 
+I:Pradeep Yadav (12 Dec 2026 04:18:46 PM) : Payment received, Kindly proceed for wifi 6 calling no 9849033448
 
 
-I:Pradeep Yadav
-(12 Dec 2026 04:18:46 PM) :
+I:Sanjeev Giri (13 Dec 2026 11:43:33 AM) : Change Status: In Progress To On Hold By I:Sanjeev Giri
 
-Payment received, Kindly proceed for wifi 6
-calling no 9849033448
 
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(13 Dec 2026 11:43:33 AM) :
-Change Status: In Progress To On Hold By I:Sanjeev Giri
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(13 Dec 2026 11:43:33 AM) :
-User said no one at home today so visit tomorrow","Previous Remark
-
-
-
-I:Pradeep Yadav
-(12 Dec 2026 04:18:46 PM) :
-Case Assign to Laxman Koirala By I:Pradeep Yadav
-
-
-
-
-
-
-
-
-
-
-
-I:Pradeep Yadav
-(12 Dec 2026 04:18:46 PM) :
-
-Payment received, Kindly proceed for wifi 6
-calling no 9849033448
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(13 Dec 2026 11:43:33 AM) :
-Change Status: In Progress To On Hold By I:Sanjeev Giri
-
-
-
-
-
-
-
-
-
-
-
-I:Sanjeev Giri
-(13 Dec 2026 11:43:33 AM) :
-User said no one at home today so visit tomorrow",19h 24m,19h 24m,Other / In Progress (On Hold),Case : For upgradation to wifi6   has been updated by Sanjeev Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
+I:Sanjeev Giri (13 Dec 2026 11:43:33 AM) : User said no one at home today so visit tomorrow",19h 24m,19h 24m,Other / In Progress (On Hold),Case : For upgradation to wifi6   has been updated by Sanjeev Giri,WiFi 6 Upgrade,13 Dec 2026,1.0
 Sabin Giri,13 Dec 2026 11:40 AM,WGnmUJF06LTlUriJ5DeDBQ==,Sabin Giri,Case,Update,,Case : wifi6  has been updated by Sabin Giri,wifi6,TKT1424156,Bhagwati thapa magar,Completed,Phone,Bhagwati thapa magar,9863743103,General / Other Issues,,13 Dec 2026 11:40:43 AM,,,9842281004,11 Dec 2026 10:06:55 AM,13 Dec 2026 11:40:43 AM,Active,27.6957,General / Other Issues,Layer 1-User,L1  Support,High,,"Kadaghari, Medical Chowk, Bagmati, Central, Nepal",,Router Upgrade  Wi-Fi 6,,19:54 hour,,,Sunita Yonjan,Sabin Giri,6,L50-3,85.37417,"Sabin Giri (13 Dec 2026 11:40:43 AM) : TKT1424156 9842281004 Bhagwati thapa magar S/N: ALCLFE4305C8(new) SN:ALCLEB2CAADB(old) Wifi 6 upgrade
 
 

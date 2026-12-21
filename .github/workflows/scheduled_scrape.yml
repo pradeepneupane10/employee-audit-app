@@ -3,8 +3,10 @@ run-name: ⏱️ Scheduled Team Audit Scraper (Auto-Refresh)
 
 on:
   schedule:
-    # Runs every 15 minutes between 08:00 and 21:00 NPT (UTC 02:00 to 15:15)
-    - cron: '*/15 2-15 * * *'
+    # Runs every 30 minutes between 08:00 and 21:30 NPT (UTC 02:00 to 15:45) — reliable against GitHub cron throttling
+    - cron: '*/30 2-15 * * *'
+    # Daily morning finalization at 07:00 AM NPT (UTC 01:15) to finalize Yesterday's evening & overnight updates
+    - cron: '15 1 * * *'
   workflow_dispatch: # Allows manual one-click trigger from GitHub Actions
 
 concurrency:
@@ -45,14 +47,25 @@ jobs:
           HEADLESS: "true"
           PYTHONUNBUFFERED: "1"
         run: |
-          # Compute current date in Nepal Time (Asia/Kathmandu, UTC+5:45)
-          CURRENT_DATE=$(TZ="Asia/Kathmandu" date '+%d %b %Y')
-          echo "Running Team Audit Scrape for: $CURRENT_DATE"
-          python audit_automation.py \
-            --employee "Ajit Shrestha, Shashikant Chaudhary, Om Neupane, Sabin Giri, Sunil Chaudhary, Sanjeev Giri, Chandramani Tharu, Rajesh Maharjan" \
-            --from-date "$CURRENT_DATE" \
-            --to-date "$CURRENT_DATE" \
-            --non-interactive
+          TEAM="Ajit Shrestha, Shashikant Chaudhary, Om Neupane, Sabin Giri, Sunil Chaudhary, Sanjeev Giri, Chandramani Tharu, Rajesh Maharjan"
+          if [ "${{ github.event.schedule }}" = "15 1 * * *" ]; then
+            TARGET_DATE=$(TZ="Asia/Kathmandu" date -d "yesterday" '+%d %b %Y')
+            echo "Running Daily Finalization Scrape for Yesterday: $TARGET_DATE"
+            python audit_automation.py \
+              --employee "$TEAM" \
+              --from-date "$TARGET_DATE" \
+              --to-date "$TARGET_DATE" \
+              --non-interactive \
+              --force-full-scrape
+          else
+            CURRENT_DATE=$(TZ="Asia/Kathmandu" date '+%d %b %Y')
+            echo "Running Live Team Audit Scrape for Today: $CURRENT_DATE"
+            python audit_automation.py \
+              --employee "$TEAM" \
+              --from-date "$CURRENT_DATE" \
+              --to-date "$CURRENT_DATE" \
+              --non-interactive
+          fi
 
       - name: 💾 Commit & Push Latest Audit Reports
         run: |

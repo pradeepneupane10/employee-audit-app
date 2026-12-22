@@ -648,8 +648,8 @@ with main_mode_tab1:
     output_file = st.session_state.get("last_output_file", latest_on_disk)
     if output_file and os.path.exists(output_file):
         st.session_state["last_output_file"] = output_file
-        mod_time = datetime.fromtimestamp(os.path.getmtime(output_file)).strftime("%Y-%m-%d %H:%M:%S")
-        st.session_state["last_run_time"] = mod_time
+        mod_time_npt = datetime.fromtimestamp(os.path.getmtime(output_file), tz=timezone.utc).astimezone(nepal_tz).strftime("%Y-%m-%d %I:%M %p NPT")
+        st.session_state["last_run_time"] = mod_time_npt
 
     # Build View Period Options for Google Sheets dropdown
     period_options = [
@@ -681,7 +681,7 @@ with main_mode_tab1:
     has_data = (output_file and os.path.exists(output_file)) or (df_master_all is not None and not df_master_all.empty)
 
     if has_data:
-        dash_header_col, dash_period_col, dash_refresh_col = st.columns([3, 2, 1])
+        dash_header_col, dash_period_col, dash_sync_col, dash_refresh_col = st.columns([3, 2, 1.2, 0.8])
         with dash_header_col:
             st.markdown("### Performance Analytics Dashboard")
             st.caption(f"**Live View** | Last updated: {st.session_state.get('last_run_time', 'Recently')}")
@@ -692,12 +692,34 @@ with main_mode_tab1:
                 index=0,
                 help="Switch between Today, Custom Date Range, Yesterday, Weekly, or Month-to-Date data without re-scraping!"
             )
+        with dash_sync_col:
+            st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+            live_sync_btn = st.button("Live Sync Today", type="primary", use_container_width=True, help="Fetch latest live records for today directly from CGNET right now")
         with dash_refresh_col:
             st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
             if st.button("Refresh", use_container_width=True):
                 st.cache_data.clear()
                 st.session_state.clear()
                 st.rerun()
+
+        if live_sync_btn:
+            setup_playwright()
+            with st.spinner(f"Fetching live team records from CGNET for {today_date_str} (~30–60s)..."):
+                _script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit_automation.py")
+                _env = os.environ.copy()
+                _env["PYTHONUNBUFFERED"] = "1"
+                _env["HEADLESS"] = "true"
+                _res = subprocess.run(
+                    [sys.executable, _script, "--employee", "ALL TEAM", "--from-date", today_date_str, "--to-date", today_date_str, "--non-interactive"],
+                    capture_output=True, text=True, env=_env, timeout=180
+                )
+                if _res.returncode == 0:
+                    st.cache_data.clear()
+                    st.session_state["last_output_file"] = f"audit_report_ALL_TEAM_{today_npt_str}.xlsx"
+                    st.success(f"Live data synced for {today_date_str}!")
+                    st.rerun()
+                else:
+                    st.error("Live sync failed. Check CGNET portal availability.")
 
         custom_range_label = selected_period
         custom_emp_filter = "All Team"
@@ -763,7 +785,7 @@ with main_mode_tab1:
                 elif df_master_all is not None and "Report Date" in df_master_all.columns:
                     df_details = df_master_all[df_master_all["Report Date"].str.strip() == clean_target].copy()
 
-            if (df_details is None or df_details.empty) and selected_period != "Custom Date Range (From -> To)":
+            if (df_details is None or df_details.empty) and selected_period != "Custom Date Range (From -> To)" and not selected_period.startswith("Today"):
                 if output_file and os.path.exists(output_file):
                     df_details, df_summary = get_cached_excel_report(output_file)
                 elif df_master_all is not None and not df_master_all.empty:
@@ -774,7 +796,10 @@ with main_mode_tab1:
                 df_details = pd.DataFrame()
 
             if df_details.empty:
-                st.info(f"No audit records found for **{custom_range_label}**" + (f" ({custom_emp_filter})" if custom_emp_filter != "All Team" else "") + ".")
+                if selected_period.startswith("Today"):
+                    st.warning(f"No live records synced for **Today ({today_date_str})** yet. Click **Live Sync Today** above to fetch the latest CGNET updates immediately (or switch the dropdown to Yesterday / another date).")
+                else:
+                    st.info(f"No audit records found for **{custom_range_label}**" + (f" ({custom_emp_filter})" if custom_emp_filter != "All Team" else "") + ".")
                 df_details = pd.DataFrame(columns=["Ticket Number", "Status", "Task / Issue Type", "Is_Solved_Val", "Employee Name", "Update Count"])
             else:
                 df_details = deduplicate_ticket_updates(df_details)

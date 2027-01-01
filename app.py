@@ -750,17 +750,19 @@ with main_mode_tab1:
                         if emp_filter_col in df_details.columns:
                             df_details = df_details[df_details[emp_filter_col].astype(str).str.strip() == custom_emp_filter].copy()
             elif selected_period.startswith("Today"):
-                today_file = [f for f in existing_reports if today_npt_str in f]
-                if today_file:
-                    df_details, df_summary = get_cached_excel_report(today_file[0])
-                elif df_master_all is not None and "Report Date" in df_master_all.columns:
-                    df_details = df_master_all[df_master_all["Report Date"].str.strip() == today_date_str].copy()
+                if df_master_all is not None and "Report Date" in df_master_all.columns:
+                    df_details = df_master_all[df_master_all["Report Date"].astype(str).str.strip() == today_date_str].copy()
+                if df_details is None or df_details.empty:
+                    today_file = [f for f in existing_reports if today_npt_str in f]
+                    if today_file:
+                        df_details, df_summary = get_cached_excel_report(today_file[0])
             elif selected_period.startswith("Yesterday"):
-                yest_file = [f for f in existing_reports if yest_npt_str in f]
-                if yest_file:
-                    df_details, df_summary = get_cached_excel_report(yest_file[0])
-                elif df_master_all is not None and "Report Date" in df_master_all.columns:
-                    df_details = df_master_all[df_master_all["Report Date"].str.strip() == yest_date_str].copy()
+                if df_master_all is not None and "Report Date" in df_master_all.columns:
+                    df_details = df_master_all[df_master_all["Report Date"].astype(str).str.strip() == yest_date_str].copy()
+                if df_details is None or df_details.empty:
+                    yest_file = [f for f in existing_reports if yest_npt_str in f]
+                    if yest_file:
+                        df_details, df_summary = get_cached_excel_report(yest_file[0])
             elif "Weekly" in selected_period:
                 if df_master_all is not None and "Report Date" in df_master_all.columns:
                     cutoff = today_npt_dt - timedelta(days=7)
@@ -779,11 +781,12 @@ with main_mode_tab1:
                     df_details = df_master_all.copy()
             else:
                 clean_target = selected_period.strip()
-                past_file = [f for f in existing_reports if clean_target.replace(" ", "_") in f]
-                if past_file:
-                    df_details, df_summary = get_cached_excel_report(past_file[0])
-                elif df_master_all is not None and "Report Date" in df_master_all.columns:
-                    df_details = df_master_all[df_master_all["Report Date"].str.strip() == clean_target].copy()
+                if df_master_all is not None and "Report Date" in df_master_all.columns:
+                    df_details = df_master_all[df_master_all["Report Date"].astype(str).str.strip() == clean_target].copy()
+                if df_details is None or df_details.empty:
+                    past_file = [f for f in existing_reports if clean_target.replace(" ", "_") in f]
+                    if past_file:
+                        df_details, df_summary = get_cached_excel_report(past_file[0])
 
             if (df_details is None or df_details.empty) and selected_period != "Custom Date Range (From -> To)" and not selected_period.startswith("Today"):
                 if output_file and os.path.exists(output_file):

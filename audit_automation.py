@@ -621,12 +621,32 @@ click_page_js = r"""
 """
 
 
-def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_keys=None, pending_keys=None):
+def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_keys=None, pending_keys=None, max_retries=3):
     """
-    Worker function executed in parallel threads or sequentially.
-    Each worker has its own dedicated Playwright browser instance and session.
-    If known_keys (already Completed/Closed records) is provided, it skips clicking them
-    and stops early once all pending_keys (On Hold / In Progress / Open records) have been refreshed.
+    Wrapper with automatic retry (up to max_retries attempts) if CGNET portal
+    times out or fails to populate the employee dropdown.
+    Returns (emp_records, succeeded_bool).
+    """
+    import time as _time
+    for attempt_idx in range(1, max_retries + 1):
+        recs, ok = _scrape_single_employee_once(
+            target_emp, from_date, to_date, launch_kwargs,
+            known_keys=known_keys, pending_keys=pending_keys
+        )
+        if ok:
+            return recs, True
+        if attempt_idx < max_retries:
+            wait_sec = attempt_idx * 4
+            log(f"[{target_emp}] 🔁 Attempt {attempt_idx}/{max_retries} failed (dropdown/portal issue). Retrying in {wait_sec}s...", "WARNING")
+            _time.sleep(wait_sec)
+    log(f"[{target_emp}] ❌ All {max_retries} attempts failed. Preserving any previously saved records for this employee.", "ERROR")
+    return [], False
+
+
+def _scrape_single_employee_once(target_emp, from_date, to_date, launch_kwargs, known_keys=None, pending_keys=None):
+    """
+    Single attempt worker executed in parallel threads or sequentially.
+    Returns (emp_records, succeeded_bool).
     """
     emp_records = []
     remaining_pending = set(pending_keys) if pending_keys else set()
@@ -659,17 +679,17 @@ def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_
         except Exception as e:
             log(f"[{target_emp}] Could not load audit page: {e}", "ERROR")
             browser.close()
-            return []
+            return [], False
 
         # Auto-configure grid dropdowns
         log(f"[{target_emp}] Auto-applying dropdown filters (AuditFor='Employee', Module='Case', Operation='Update')...")
-        for attempt in range(10):
+        for attempt in range(12):
             step = safe_eval(page, automate_selects_js, ["Employee", "Case", "Update", target_emp])
             if step == "done":
                 break
-            wait_for_postback(page, timeout_ms=3000)
-            page.wait_for_timeout(150)
-            safe_wait_for_networkidle(page, 2000)
+            wait_for_postback(page, timeout_ms=4000)
+            page.wait_for_timeout(250)
+            safe_wait_for_networkidle(page, 3000)
 
         active_selected_text = safe_eval(page, """() => {
             const s = document.getElementById('ContentPlaceHolder1_combouserddl');
@@ -682,9 +702,9 @@ def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_
         target_words = [w for w in target_emp.strip().lower().split() if len(w) > 1]
         is_match = all(w in active_clean for w in target_words) if target_words else (target_emp.lower() in active_clean)
         if not is_match:
-            log(f"[{target_emp}] ⚠️ ERROR: Dropdown shows '{active_selected_text}', which does NOT match target '{target_emp}'. Aborting scrape for this employee to prevent corrupting data!", "ERROR")
+            log(f"[{target_emp}] ⚠️ ERROR: Dropdown shows '{active_selected_text}', which does NOT match target '{target_emp}'. Aborting attempt!", "ERROR")
             browser.close()
-            return []
+            return [], False
 
         # Set Dates
         log(f"[{target_emp}] Setting date inputs (From: {from_date}, To: {to_date})...")
@@ -914,7 +934,7 @@ def scrape_single_employee(target_emp, from_date, to_date, launch_kwargs, known_
 
         log(f"[{target_emp}] ✨ Finished scraping! Total records: {len(emp_records)}")
         browser.close()
-    return emp_records
+    return emp_records, True
 
 
 def main():
@@ -964,40 +984,43 @@ def main():
     safe_from = re.sub(r'[^a-zA-Z0-9]', '_', from_date)
     output_file = os.path.join(output_dir, f"audit_report_{safe_emp}_{safe_from}.xlsx")
 
-    # ⚡ Load Existing Records for Incremental / Smart-Refresh Scraping
+    # ⚡ Load Existing Records for Incremental / Smart-Refresh Scraping + No-Wipe Backup
     existing_records = []
+    backup_records_on_disk = []
     known_keys = set()
     pending_keys_by_emp = {}
-    if os.path.exists(output_file) and not args.force_full_scrape:
+    if os.path.exists(output_file):
         try:
             existing_df = pd.read_excel(output_file, sheet_name="Audit Details")
             if not existing_df.empty:
-                existing_records = existing_df.to_dict(orient="records")
-                for r in existing_records:
-                    emp_k = str(r.get("Target Employee", r.get("Employee Name", ""))).strip().lower()
-                    date_k = str(r.get("Grid Date", "")).strip()
-                    rem_k = str(r.get("Grid Remark", "")).strip()
-                    tkt_k = str(r.get("Ticket Number", "")).strip()
-                    st_k = str(r.get("Status", "")).strip()
-                    # Self-healing + live status refresh:
-                    # - Completed/Closed rows with valid Ticket Number go to known_keys (skip forever)
-                    # - On Hold / In Progress / Open / incomplete rows go to pending_keys_by_emp (auto-refresh!)
-                    has_valid_modal = (
-                        tkt_k and tkt_k.lower() != "nan" and
-                        st_k and st_k.lower() != "nan"
-                    )
-                    is_final_status = st_k.lower() in ["completed", "closed"]
-                    if emp_k and (date_k or rem_k):
-                        rk = f"{emp_k}|{date_k}|{rem_k}"
-                        if has_valid_modal and is_final_status:
-                            known_keys.add(rk)
-                        else:
-                            pending_keys_by_emp.setdefault(emp_k, set()).add(rk)
-                total_pending = sum(len(v) for v in pending_keys_by_emp.values())
-                log(f"⚡ Incremental Mode Active: Loaded {len(existing_records)} existing records ({len(known_keys)} finalized, {total_pending} open/On Hold queued for live status refresh) from {os.path.basename(output_file)}.")
+                backup_records_on_disk = existing_df.to_dict(orient="records")
+                if not args.force_full_scrape:
+                    existing_records = backup_records_on_disk
+                    for r in existing_records:
+                        emp_k = str(r.get("Target Employee", r.get("Employee Name", ""))).strip().lower()
+                        date_k = str(r.get("Grid Date", "")).strip()
+                        rem_k = str(r.get("Grid Remark", "")).strip()
+                        tkt_k = str(r.get("Ticket Number", "")).strip()
+                        st_k = str(r.get("Status", "")).strip()
+                        has_valid_modal = (
+                            tkt_k and tkt_k.lower() != "nan" and
+                            st_k and st_k.lower() != "nan"
+                        )
+                        is_final_status = st_k.lower() in ["completed", "closed"]
+                        if emp_k and (date_k or rem_k):
+                            rk = f"{emp_k}|{date_k}|{rem_k}"
+                            if has_valid_modal and is_final_status:
+                                known_keys.add(rk)
+                            else:
+                                pending_keys_by_emp.setdefault(emp_k, set()).add(rk)
+                    total_pending = sum(len(v) for v in pending_keys_by_emp.values())
+                    log(f"⚡ Incremental Mode Active: Loaded {len(existing_records)} existing records ({len(known_keys)} finalized, {total_pending} open/On Hold queued for live status refresh) from {os.path.basename(output_file)}.")
+                else:
+                    log(f"🔄 Full Scrape Mode: Loaded {len(backup_records_on_disk)} backup records (preserved automatically for any technician if portal fails).")
         except Exception as read_ex:
-            log(f"Could not load existing file for incremental check: {read_ex}. Running full scrape.", "WARNING")
+            log(f"Could not load existing file: {read_ex}. Running full scrape.", "WARNING")
             existing_records = []
+            backup_records_on_disk = []
             known_keys = set()
             pending_keys_by_emp = {}
 
@@ -1028,14 +1051,17 @@ def main():
         launch_kwargs["executable_path"] = chrome_path
 
     newly_scraped = []
+    failed_emps = set()
 
     if len(emp_list) == 1:
         log(f"Starting audit scrape for: {emp_list[0]}")
         emp_pending = pending_keys_by_emp.get(emp_list[0].strip().lower(), set())
-        newly_scraped = scrape_single_employee(emp_list[0], from_date, to_date, launch_kwargs, known_keys=known_keys, pending_keys=emp_pending)
+        newly_scraped, ok = scrape_single_employee(emp_list[0], from_date, to_date, launch_kwargs, known_keys=known_keys, pending_keys=emp_pending)
+        if not ok:
+            failed_emps.add(emp_list[0].strip().lower())
     else:
-        max_workers = min(8, len(emp_list))
-        log(f"⚡ Launching {max_workers} HIGH-SPEED PARALLEL WORKERS to scrape {len(emp_list)} employees simultaneously...")
+        max_workers = min(3, len(emp_list))
+        log(f"⚡ Launching {max_workers} STABLE PARALLEL WORKERS (with auto-retry) to scrape {len(emp_list)} employees...")
         from concurrent.futures import ThreadPoolExecutor, as_completed
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             future_to_emp = {
@@ -1049,11 +1075,25 @@ def main():
             for future in as_completed(future_to_emp):
                 emp_done = future_to_emp[future]
                 try:
-                    emp_recs = future.result()
-                    newly_scraped.extend(emp_recs)
-                    log(f"✅ Finished [{emp_done}]: collected {len(emp_recs)} new/refreshed records.")
+                    emp_recs, ok = future.result()
+                    if ok:
+                        newly_scraped.extend(emp_recs)
+                        log(f"✅ Finished [{emp_done}]: collected {len(emp_recs)} new/refreshed records.")
+                    else:
+                        failed_emps.add(emp_done.strip().lower())
                 except Exception as exc:
+                    failed_emps.add(emp_done.strip().lower())
                     log(f"❌ Error during scrape for [{emp_done}]: {exc}", "ERROR")
+
+    # No-Wipe Protection: if any employee failed all retries during a full scrape, restore their saved backup rows
+    if failed_emps and backup_records_on_disk and not existing_records:
+        preserved = [
+            r for r in backup_records_on_disk
+            if str(r.get("Target Employee", r.get("Employee Name", ""))).strip().lower() in failed_emps
+        ]
+        if preserved:
+            log(f"🛡️ Preserved {len(preserved)} previously saved records for failed worker(s): {sorted(failed_emps)}", "WARNING")
+            newly_scraped.extend(preserved)
 
     # Combine existing records with newly scraped records safely (tracking saved timestamp per ticket to avoid Update Count inflation)
     existing_tkt_state = {}
